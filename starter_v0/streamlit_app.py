@@ -297,6 +297,36 @@ def render_admissions_result(result: dict[str, Any], args: dict[str, Any]) -> No
                 st.link_button("Open admissions source", str(url))
 
 
+def status_for_result(entry: dict[str, Any]) -> tuple[str, str]:
+    result = entry.get("result")
+    if entry.get("error"):
+        return "error", "Error"
+    if isinstance(result, dict) and result.get("error"):
+        return "error", "Error"
+    if result in (None, "", [], {}):
+        return "empty", "Empty"
+    return "success", "Success"
+
+
+def render_status_pill(status: str, label: str) -> str:
+    return f"<span class='status-pill status-{html.escape(status)}'>{html.escape(label)}</span>"
+
+
+def render_json_expander(title: str, payload: Any, *, expanded: bool = False) -> None:
+    with st.expander(title, expanded=expanded):
+        st.json(payload)
+
+
+def render_kv_summary(data: dict[str, Any], keys: list[str]) -> None:
+    badges = []
+    for key in keys:
+        value = data.get(key)
+        if value not in (None, "", []):
+            badges.append(render_badge(key, value))
+    if badges:
+        st.markdown(f"<div class='tool-badge-row'>{''.join(badges)}</div>", unsafe_allow_html=True)
+
+
 def render_tool_calls(tool_calls: list[dict[str, Any]]) -> None:
     if not tool_calls:
         st.info("No tool calls yet.")
@@ -304,12 +334,76 @@ def render_tool_calls(tool_calls: list[dict[str, Any]]) -> None:
 
     for index, call in enumerate(tool_calls, start=1):
         name = call.get("name", "tool")
+        args = call.get("args") or {}
+
         with st.container(border=True):
             st.markdown(
-                f"<div class='tool-card-title'><span>Tool call {index}</span><strong>{html.escape(name)}</strong></div>",
+                f"""
+                <div class='tool-card-title'>
+                  <span>Tool call #{index}</span>
+                  <strong>{html.escape(name)}</strong>
+                </div>
+                """,
                 unsafe_allow_html=True,
             )
-            render_args(call.get("args") or {})
+            render_args(args)
+            render_json_expander("Raw tool call JSON", call)
+
+
+def render_generic_result_body(result: Any) -> None:
+    if isinstance(result, dict):
+        render_kv_summary(
+            result,
+            [
+                "query",
+                "screenname",
+                "topic",
+                "timeframe",
+                "search_type",
+                "limit",
+                "total_results",
+                "url",
+                "status",
+            ],
+        )
+
+        visible = {
+            key: value
+            for key, value in result.items()
+            if key not in {"items", "error", "message"}
+            and value not in (None, "", [])
+        }
+
+        if visible:
+            with st.container(border=True):
+                st.markdown("**Structured result**")
+                for key, value in visible.items():
+                    if isinstance(value, (dict, list)):
+                        st.caption(key)
+                        st.json(value)
+                    else:
+                        st.markdown(
+                            f"<div class='result-row'><span>{html.escape(str(key))}</span><strong>{html.escape(short_text(value, 650))}</strong></div>",
+                            unsafe_allow_html=True,
+                        )
+        else:
+            st.caption("Tool returned no structured fields besides items.")
+    else:
+        st.write(short_text(result, 1200))
+
+
+def render_items(items: list[Any]) -> None:
+    st.markdown(f"**Returned items ({len(items)})**")
+
+    for item_index, item in enumerate(items[:6]):
+        if isinstance(item, dict):
+            render_item_card(item, item_index)
+        else:
+            with st.container(border=True):
+                st.write(short_text(item, 900))
+
+    if len(items) > 6:
+        st.caption(f"{len(items) - 6} more result(s) hidden. Open raw JSON to inspect all fields.")
 
 
 def render_tool_results(tool_results: list[dict[str, Any]]) -> None:
@@ -320,51 +414,56 @@ def render_tool_results(tool_results: list[dict[str, Any]]) -> None:
     for index, entry in enumerate(tool_results, start=1):
         name = entry.get("tool", "tool")
         args = entry.get("args") or {}
-        result = entry.get("result") or {}
-        error = result.get("error") or entry.get("error")
-        items = result.get("items") if isinstance(result, dict) else None
-
-        with st.chat_message("assistant"):
-            st.markdown(f"**{name} result {index}**")
-            render_args(args)
-
-        if error:
-            message = result.get("message") or error
-            st.error(f"{error}: {message}")
-            continue
-
-        if isinstance(result, dict) and result.get("tool") == "admissions_lookup":
-            render_admissions_result(result, args)
-            continue
+        result = entry.get("result")
+        status, status_label = status_for_result(entry)
 
         if isinstance(result, dict):
-            details = []
-            for key in ("query", "screenname", "topic", "timeframe", "total_results", "url"):
-                if result.get(key) not in (None, "", []):
-                    details.append(render_badge(key, result.get(key)))
-            if details:
-                st.markdown(f"<div class='tool-badge-row'>{''.join(details)}</div>", unsafe_allow_html=True)
-
-        if isinstance(items, list) and items:
-            for item_index, item in enumerate(items[:5]):
-                if isinstance(item, dict):
-                    render_item_card(item, item_index)
-                else:
-                    st.write(short_text(item, 700))
-            if len(items) > 5:
-                st.caption(f"{len(items) - 5} more results hidden.")
-        elif isinstance(result, dict):
-            visible = {
-                key: value
-                for key, value in result.items()
-                if key not in {"items"} and value not in (None, "", [])
-            }
-            if visible:
-                st.write(visible)
-            else:
-                st.caption("Tool returned an empty result.")
+            error = result.get("error") or entry.get("error")
+            items = result.get("items")
         else:
-            st.write(short_text(result, 1000))
+            error = entry.get("error")
+            items = None
+
+        with st.container(border=True):
+            st.markdown(
+                f"""
+                <div class='tool-result-card'>
+                  <div>
+                    <div class='tool-result-eyebrow'>Tool result #{index}</div>
+                    <div class='tool-result-name'>{html.escape(name)}</div>
+                  </div>
+                  {render_status_pill(status, status_label)}
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+
+            st.markdown("**Arguments**")
+            render_args(args)
+
+            if error:
+                message = result.get("message") if isinstance(result, dict) else None
+                st.error(f"{error}: {message or 'Tool execution failed.'}")
+                render_json_expander("Raw result JSON", entry)
+                continue
+
+            if isinstance(result, dict) and result.get("tool") == "admissions_lookup":
+                render_admissions_result(result, args)
+                render_json_expander("Raw result JSON", entry)
+                continue
+
+            if isinstance(items, list) and items:
+                render_kv_summary(
+                    result if isinstance(result, dict) else {},
+                    ["query", "screenname", "topic", "timeframe", "total_results", "url"],
+                )
+                render_items(items)
+            elif isinstance(result, dict):
+                render_generic_result_body(result)
+            else:
+                render_generic_result_body(result)
+
+            render_json_expander("Raw result JSON", entry)
 
 
 st.set_page_config(page_title="Research Agent Pipeline", page_icon="RA", layout="wide")
@@ -445,6 +544,75 @@ st.markdown(
         padding: 0.32rem 0.7rem;
         white-space: nowrap;
       }
+
+      .tool-result-card {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 1rem;
+        border: 1px solid rgba(255, 255, 255, 0.10);
+        border-radius: 0.7rem;
+        background:
+          linear-gradient(135deg, rgba(61, 148, 246, 0.12), rgba(255, 255, 255, 0.025));
+        padding: 0.85rem 0.95rem;
+        margin-bottom: 0.8rem;
+      }
+      .tool-result-eyebrow {
+        color: rgba(250, 250, 250, 0.56);
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05rem;
+      }
+      .tool-result-name {
+        color: rgba(250, 250, 250, 0.96);
+        font-size: 1.1rem;
+        font-weight: 700;
+        margin-top: 0.12rem;
+      }
+      .status-pill {
+        border-radius: 999px;
+        padding: 0.24rem 0.66rem;
+        font-size: 0.78rem;
+        font-weight: 700;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        white-space: nowrap;
+      }
+      .status-success {
+        color: #b7f7c4;
+        background: rgba(34, 197, 94, 0.16);
+        border-color: rgba(34, 197, 94, 0.28);
+      }
+      .status-error {
+        color: #fecaca;
+        background: rgba(239, 68, 68, 0.16);
+        border-color: rgba(239, 68, 68, 0.28);
+      }
+      .status-empty {
+        color: #fde68a;
+        background: rgba(245, 158, 11, 0.16);
+        border-color: rgba(245, 158, 11, 0.28);
+      }
+      .result-row {
+        display: grid;
+        grid-template-columns: minmax(100px, 170px) 1fr;
+        gap: 0.75rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        padding: 0.42rem 0;
+      }
+      .result-row:last-child {
+        border-bottom: none;
+      }
+      .result-row span {
+        color: rgba(250, 250, 250, 0.58);
+        font-size: 0.84rem;
+      }
+      .result-row strong {
+        color: rgba(250, 250, 250, 0.92);
+        font-size: 0.9rem;
+        font-weight: 500;
+        overflow-wrap: anywhere;
+      }
+
     </style>
     """,
     unsafe_allow_html=True,
