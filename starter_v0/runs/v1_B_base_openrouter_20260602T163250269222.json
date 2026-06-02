@@ -1,9 +1,9 @@
 {
-  "run_id": "v2_B_base_openrouter_20260602T150130859691",
-  "version": "v2",
-  "artifact_version": "v2+pcc505e86e147+t5fdf1cfd21cc",
-  "prompt_hash": "cc505e86e147110a00346cc9a1a189f4adf97f61f3a13d0af258ffa05757c7b3",
-  "tools_hash": "5fdf1cfd21cc97ee9ff16e4667219b4b96b94051fa917f79f28a26b3f88509ed",
+  "run_id": "v1_B_base_openrouter_20260602T163250269222",
+  "version": "v1",
+  "artifact_version": "v1+pbeed6492b6ca+te37bcc2004c6",
+  "prompt_hash": "beed6492b6ca6365be4d17020a3f01eb5a45608467525698dd556c41402bd910",
+  "tools_hash": "e37bcc2004c62c7338229e730eb5c1a20a61174e8dadc0a3e67e94af0f2df57d",
   "phase": "B",
   "suite": "base",
   "provider": "openrouter",
@@ -14,23 +14,21 @@
   "dataset_id": "day04_v2_research_base",
   "dataset_role": "base",
   "description": "Core eval cho research agent: routing đúng tool + đúng args, hỏi lại khi thiếu (ask_user), xác nhận trước khi gửi, và xử lý câu ngoài phạm vi / không cần tool. Chấm trên tool_calls + args (subset). KHÔNG sửa file này — chỉ thêm case vào eval_group.json.",
-  "generated_at": "2026-06-02T15:01:30",
+  "generated_at": "2026-06-02T16:32:50",
   "summary": {
     "total_cases": 20,
     "measured_cases": 20,
     "provider_error_cases": 0,
-    "passed_cases": 17,
-    "case_accuracy": 0.85,
+    "passed_cases": 18,
+    "case_accuracy": 0.9,
     "tool_routing_accuracy": 0.9,
-    "argument_accuracy": 0.85,
+    "argument_accuracy": 0.9,
     "multiturn_accuracy": 0.6667,
     "failure_counts": {
-      "wrong_boundary": 1,
       "wrong_arg_value": 1,
       "wrong_tool": 1
     },
     "observed_mismatch_counts": {
-      "wrong_arg_value": 1,
       "extra_tool_call": 2
     }
   },
@@ -92,9 +90,9 @@
                 "source": "@sama",
                 "date": "Mon Jun 01 21:36:34 +0000 2026",
                 "metrics": {
-                  "favorites": 1661,
-                  "retweets": 129,
-                  "views": "239181"
+                  "favorites": 1755,
+                  "retweets": 140,
+                  "views": "252890"
                 }
               },
               {
@@ -104,9 +102,9 @@
                 "source": "@sama",
                 "date": "Sun May 31 16:07:13 +0000 2026",
                 "metrics": {
-                  "favorites": 12929,
-                  "retweets": 1024,
-                  "views": "2751041"
+                  "favorites": 12967,
+                  "retweets": 1026,
+                  "views": "2764085"
                 }
               },
               {
@@ -116,9 +114,9 @@
                 "source": "@sama",
                 "date": "Sun May 31 15:05:55 +0000 2026",
                 "metrics": {
-                  "favorites": 1538,
-                  "retweets": 175,
-                  "views": "239027"
+                  "favorites": 1542,
+                  "retweets": 176,
+                  "views": "240232"
                 }
               },
               {
@@ -140,9 +138,9 @@
                 "source": "@sama",
                 "date": "Wed May 27 16:44:46 +0000 2026",
                 "metrics": {
-                  "favorites": 4360,
+                  "favorites": 4361,
                   "retweets": 403,
-                  "views": "487235"
+                  "views": "487565"
                 }
               }
             ]
@@ -202,63 +200,63 @@
             "search_type": "Latest",
             "items": [
               {
-                "title": "OpenAI’s NEW GPT 5 (FREE!) 🤯 https://t.co/m7yv9uFm37",
-                "summary": "OpenAI’s NEW GPT 5 (FREE!) 🤯 https://t.co/m7yv9uFm37",
-                "url": "https://x.com/JulianGoldieSEO/status/2061718753197613476",
-                "source": "@JulianGoldieSEO",
-                "date": "Tue Jun 02 07:57:10 +0000 2026",
+                "title": "Prompt : change details on chat gpt",
+                "summary": "Prompt : change details on chat gpt\n\nHigh-end cinematic vertical social media poster for the official Airbnb × FIFA World Cup 2026 partnership, 4:5 aspect ratio. Editorial advertising photography style inspired by Monocle, Condé Nast Traveler, and premium brand campaigns — masterful restraint, emotional authenticity, and sophisticated composition.\n\nScene: Soft golden-hour dusk with gentle cinematic haze and warm lens flare. A beautifully designed minimalist Airbnb rooftop terrace in a host city (subtle modern stadium architecture visible in the far distance). Three real, diverse mid-20s to 30s football enthusiasts in premium casual attire with subtle team scarves, captured in a natural candid moment — one relaxed against the railing checking their phone with a quiet smile, another pouring drinks, the third in quiet conversation. Warm architectural details: clean wooden deck, low contemporary seating, soft string lighting, potted greenery, city lights beginning to glow. Strong negative space, balanced asymmetrical layout, no overcrowding.\n\nElegant, minimal floating UI overlays using refined dark glassmorphic cards with subtle FIFA-green accents (inspired by premium mobility campaigns but elevated and understated):\n- Compact map element: \"4 min walk to stadium\"\n- Refined host profile: \"Elena • New Jersey Host • 4.98★ Superhost\"\n- Discreet booking panel: \"Modern villa • $320/night • Sleeps 5 • Private terrace\"\n\nTypography: Bold yet refined custom modern sans-serif headline \"STAY CLOSE. SCORE BIGGER.\" in warm off-white with delicate coral accent stroke. Elegant smaller subheadline in clean serif or light sans: \"Official Accommodation & Experiences Partner of FIFA World Cup 2026™\"\n\nColor palette: Restrained — dominant warm neutrals and cinematic golds/teals, Airbnb coral used sparingly as sophisticated accent. Filmic color grading, shallow depth of field, subtle grain, hyper-realistic details, premium travel advertising quality, 8k resolution , photorealistic, no AI artifacts, masterful composition --ar 4:5 stylize 120 --v 6 --q 2",
+                "url": "https://x.com/Diplomeme/status/2061742200212644149",
+                "source": "@Diplomeme",
+                "date": "Tue Jun 02 09:30:20 +0000 2026",
                 "metrics": {
                   "favorites": 0,
                   "retweets": 0,
-                  "views": "9"
+                  "views": "4"
                 }
               },
               {
-                "title": "GPT‑5 vs Gemini 3 — La sfida che decide il futuro dell’AI",
-                "summary": "GPT‑5 vs Gemini 3 — La sfida che decide il futuro dell’AI\nNel 2026 la battaglia non è più “chi è più intelligente”, ma “chi capisce meglio il mondo”.\nGuarda l’articolo qui:\nhttps://t.co/mLWOq7GeyJ\n#FormBit24 #AI #intelligenzaartificiale #machinelearning #tech",
-                "url": "https://x.com/Formbit24/status/2061718246768656505",
-                "source": "@Formbit24",
-                "date": "Tue Jun 02 07:55:09 +0000 2026",
+                "title": "5億年ぶりくらいにGPT使う",
+                "summary": "5億年ぶりくらいにGPT使う",
+                "url": "https://x.com/exclamation_ctf/status/2061741817117421941",
+                "source": "@exclamation_ctf",
+                "date": "Tue Jun 02 09:28:49 +0000 2026",
                 "metrics": {
                   "favorites": 0,
                   "retweets": 0,
-                  "views": "8"
+                  "views": "1"
                 }
               },
               {
-                "title": "Je passe de 5 secondes de traitement avec le modèle gpt-oss à +60 secondes avec Qwen3.5... Comment tu veux expliquer le ",
-                "summary": "Je passe de 5 secondes de traitement avec le modèle gpt-oss à +60 secondes avec Qwen3.5... Comment tu veux expliquer le donwgrade à ton client... \n- Désolé, votre heb a supprimé le modèle le plus efficace de votre offre...",
-                "url": "https://x.com/FabriceSimonet/status/2061718097736683938",
-                "source": "@FabriceSimonet",
-                "date": "Tue Jun 02 07:54:34 +0000 2026",
+                "title": "1.  Gemini 3.1",
+                "summary": "1.  Gemini 3.1\n2. Grok 4.3\n3. Codex \n4. Opus 4.8\n5. GPT 5.5\n6. Opus 4.7 \n7. Sonnet 4.6\n\nWhich one are you choosing?",
+                "url": "https://x.com/alexroyhe/status/2061741340275392601",
+                "source": "@alexroyhe",
+                "date": "Tue Jun 02 09:26:55 +0000 2026",
                 "metrics": {
                   "favorites": 0,
                   "retweets": 0,
-                  "views": "6"
+                  "views": "10"
                 }
               },
               {
-                "title": "Promotion ",
-                "summary": "Promotion \n\n✅กดติดตาม+รีทวิตโพสต์นี้และแคปมาให้แอดมินก่อนรับโปรเท่านั้นค่ะ\n\n📍หาร Chat gpt plus 5 ✅ ต่อจอ\n\n〰️ 7 วัน 99฿ \n\n〰️1 เดือน 129฿\n\n👉สนใจทักไลน์ https://t.co/VCnzUw6j0t\n#chatgpt #หารแชทจีพีที #หารchatgpt #หารgemini #หารperplexity https://t.co/irf6G5W4Wp",
-                "url": "https://x.com/monsterm_1818/status/2061717577416704007",
-                "source": "@monsterm_1818",
-                "date": "Tue Jun 02 07:52:29 +0000 2026",
+                "title": "@WesRoth TL;DR - ",
+                "summary": "@WesRoth TL;DR - \nClaude running Society = Stardew Valley\nGrok running Society = Mad Max\nGemini running Society = GTA\nGPT-5-mini Running Society = The Sims Locked in a room without food",
+                "url": "https://x.com/datathecodie/status/2061741059080880354",
+                "source": "@datathecodie",
+                "date": "Tue Jun 02 09:25:48 +0000 2026",
                 "metrics": {
                   "favorites": 0,
-                  "retweets": 0,
-                  "views": "9"
+                  "retweets": 1,
+                  "views": "43"
                 }
               },
               {
-                "title": "haii aku masih JUAL WTS CHAT GPT PREM PLUS YAA (bukan go) ",
-                "summary": "haii aku masih JUAL WTS CHAT GPT PREM PLUS YAA (bukan go) \n\nPRICELIST PROMO SPESIAL HARI INI:\n\n1 hari sharing (4.5k)\n3 hari sharing (9k)\n5 hari sharing (14k)\n7 hari sharing (17k)\n12 hari sharing (24k)\n15 hari sharing (30k)\n\norder ke WA di bio ya! #zonauang fast proses 2 menit!!!!",
-                "url": "https://x.com/echan_nct/status/2061717126550094236",
-                "source": "@echan_nct",
-                "date": "Tue Jun 02 07:50:42 +0000 2026",
+                "title": "1. Open Gemini / Grok / GPT Image 2.0",
+                "summary": "1. Open Gemini / Grok / GPT Image 2.0\n2. Upload your photo\n3. Copy the prompt\n4. Generate\n5.Prompt ⤵️🧵Couple 4 prompts https://t.co/JJL5gajmkS",
+                "url": "https://x.com/AiWithTariq/status/2061740855883682119",
+                "source": "@AiWithTariq",
+                "date": "Tue Jun 02 09:24:59 +0000 2026",
                 "metrics": {
-                  "favorites": 0,
+                  "favorites": 3,
                   "retweets": 0,
-                  "views": "115"
+                  "views": "24"
                 }
               }
             ]
@@ -486,8 +484,8 @@
                 "date": "Tue Jun 02 07:03:19 +0000 2026",
                 "metrics": {
                   "favorites": 0,
-                  "retweets": 400,
-                  "views": "3"
+                  "retweets": 648,
+                  "views": "13"
                 }
               },
               {
@@ -497,9 +495,9 @@
                 "source": "@elonmusk",
                 "date": "Tue Jun 02 07:02:23 +0000 2026",
                 "metrics": {
-                  "favorites": 11967,
-                  "retweets": 1695,
-                  "views": "1112028"
+                  "favorites": 25213,
+                  "retweets": 3704,
+                  "views": "3413851"
                 }
               },
               {
@@ -510,8 +508,8 @@
                 "date": "Tue Jun 02 06:47:41 +0000 2026",
                 "metrics": {
                   "favorites": 0,
-                  "retweets": 10187,
-                  "views": "11"
+                  "retweets": 11984,
+                  "views": "23"
                 }
               },
               {
@@ -522,8 +520,8 @@
                 "date": "Tue Jun 02 06:47:05 +0000 2026",
                 "metrics": {
                   "favorites": 0,
-                  "retweets": 1664,
-                  "views": "15"
+                  "retweets": 3120,
+                  "views": "28"
                 }
               },
               {
@@ -534,8 +532,8 @@
                 "date": "Tue Jun 02 06:41:24 +0000 2026",
                 "metrics": {
                   "favorites": 0,
-                  "retweets": 1820,
-                  "views": "9"
+                  "retweets": 2294,
+                  "views": "18"
                 }
               },
               {
@@ -546,8 +544,8 @@
                 "date": "Tue Jun 02 06:41:02 +0000 2026",
                 "metrics": {
                   "favorites": 0,
-                  "retweets": 217,
-                  "views": "5"
+                  "retweets": 322,
+                  "views": "17"
                 }
               },
               {
@@ -557,9 +555,9 @@
                 "source": "@elonmusk",
                 "date": "Tue Jun 02 06:40:31 +0000 2026",
                 "metrics": {
-                  "favorites": 8785,
-                  "retweets": 1039,
-                  "views": "1019321"
+                  "favorites": 16445,
+                  "retweets": 2071,
+                  "views": "1936631"
                 }
               },
               {
@@ -569,9 +567,9 @@
                 "source": "@elonmusk",
                 "date": "Tue Jun 02 06:39:06 +0000 2026",
                 "metrics": {
-                  "favorites": 14909,
-                  "retweets": 1397,
-                  "views": "1283237"
+                  "favorites": 27396,
+                  "retweets": 2563,
+                  "views": "3251317"
                 }
               },
               {
@@ -581,9 +579,9 @@
                 "source": "@elonmusk",
                 "date": "Tue Jun 02 06:37:58 +0000 2026",
                 "metrics": {
-                  "favorites": 10950,
-                  "retweets": 1491,
-                  "views": "2880368"
+                  "favorites": 20741,
+                  "retweets": 2845,
+                  "views": "6872203"
                 }
               },
               {
@@ -594,8 +592,8 @@
                 "date": "Tue Jun 02 06:35:08 +0000 2026",
                 "metrics": {
                   "favorites": 0,
-                  "retweets": 2023,
-                  "views": "13"
+                  "retweets": 2153,
+                  "views": "16"
                 }
               }
             ]
@@ -722,19 +720,7 @@
                 "metrics": {
                   "favorites": 159,
                   "retweets": 86,
-                  "views": "19932"
-                }
-              },
-              {
-                "title": "🚨 BREAKING DATA CENTER NEWS:",
-                "summary": "🚨 BREAKING DATA CENTER NEWS:\n WATCH THIS CLIP BEFORE THEY DELETE IT 🚨 \n\nSam Altman standing on a bulldozed Michigan farm, smiling like a Bond villain, saying a 1-gigawatt SURVEILLANCE data center (run by OpenAI + Oracle) is gonna \"cure cancer\" one day.\n\nThis clown sounds so insanely stupid it’s almost performance art.\n\nA glorified spy barn sucking up farmland, water, and electricity is your plan for curing cancer?\n\nNot better medicine, not actual science... just more AI watching everything we do?\n\nHow many farms get destroyed before we call this out?\n\nWhy does every Altman promise sound like a dystopian sales pitch?\n\nIf these parasites keep flooding society with toxic crap that drives cancer rates up… why the hell would we trust them to “cure” it?\n\nThe only real cure for cancer (and the diseases these elites help spread) is abolishing the very parasites like Sam Altman and the rest of the elites who impede real progress while turning the world into their personal data mine.\n\nThis isn’t innovation.\n\nIt’s colonization with extra steps.\n\nRetweet if you’re done with the grift.\n\nTag ALL of your friends.\n\nShare this post\nwith ALL of your group chats.\n\nDrop a like if this clip made you laugh at how delusional these people are.\n\nThis one needs to break the internet. Let’s go VIRAL!\n\nLet me know what you think,\nand SHARE THIS so that others may too!\n\nAnd if you're not already following @TrueOnX...\nWhat the heck are you doing?!",
-                "url": "https://x.com/TrueOnX/status/2061653845126815908",
-                "source": "@TrueOnX",
-                "date": "Tue Jun 02 03:39:15 +0000 2026",
-                "metrics": {
-                  "favorites": 235,
-                  "retweets": 221,
-                  "views": "7413"
+                  "views": "19967"
                 }
               },
               {
@@ -746,31 +732,43 @@
                 "metrics": {
                   "favorites": 153,
                   "retweets": 56,
-                  "views": "12435"
+                  "views": "12470"
                 }
               },
               {
-                "title": "🚨 the richest man on the planet just lost a $134 billion lawsuit in under two hours..",
-                "summary": "🚨 the richest man on the planet just lost a $134 billion lawsuit in under two hours..\n\nElon Musk sued OpenAI, Sam Altman, and Microsoft.. claimed they stole a nonprofit he helped build and turned it into a money machine.. wanted Altman fired, the company dismantled, and $134 billion returned\n\nthe jury didn't even get to whether OpenAI did anything wrong.. they said Musk filed too late.. statute of limitations.. three years to sue and he missed the window\n\nthink about that.. a man who runs X, advises the president, launches rockets, and builds AI at xAI.. couldn't beat a filing deadline\n\nin 2015 Musk put $38 million into OpenAI.. in 2018 he walked away.. in 2023 he built xAI to compete with them.. in 2024 he sued.. in 2026 a jury said you should've spoken up sooner\n\ntwo billionaires went to war over who gets to control the technology that might replace the rest of us.. and it ended not with a verdict on right or wrong.. but on a calendar",
-                "url": "https://x.com/TukiFromKL/status/2056448196629680214",
-                "source": "@TukiFromKL",
-                "date": "Mon May 18 18:53:51 +0000 2026",
+                "title": "Anthropic filing for IPO is the moment the AI race gets a public scoreboard",
+                "summary": "Anthropic filing for IPO is the moment the AI race gets a public scoreboard\n\nfor 3 years this was private market insanity:\n\n- OpenAI raising at $852B\n- Anthropic jumping to a $965B valuation\n- SpaceX reportedly targeting $2T\n- Claude run-rate revenue crossing $47B\n- Claude Code already doing $2.5B + run rate in February\n- 8 of the Fortune 10 using Claude\n\nnow the craziest part:\n\nif SpaceX, OpenAI and Anthropic all hit the market around these levels, public investors are suddenly staring at almost $4T of new tech value\n\nthe AI race was funded in private\n\nnow Wall Street gets the bill",
+                "url": "https://x.com/savipww/status/2061491555102278019",
+                "source": "@savipww",
+                "date": "Mon Jun 01 16:54:22 +0000 2026",
                 "metrics": {
-                  "favorites": 419,
-                  "retweets": 37,
-                  "views": "201528"
+                  "favorites": 12,
+                  "retweets": 2,
+                  "views": "1984"
                 }
               },
               {
-                "title": "ELON MUSK'S WARNING ABOUT CHATGPT AND GEMINI:",
-                "summary": "ELON MUSK'S WARNING ABOUT CHATGPT AND GEMINI:\n\n“I HAVE A CONCERN ABOUT THE MAJOR AI PROGRAMS.\n\nTHE TWO BIGGEST ONES ARE OBVIOUSLY GOOGLE GEMINI AND OPENAI.\n\nMY CONCERN IS THAT THEY ARE NOT MAXIMALLY TRUTH-SEEKING.\n\nTHEY ARE PANDERING TO POLITICAL CORRECTNESS.\n\nWITH XAI, OUR GOAL IS TO BE AS TRUTH-SEEKING AS POSSIBLE, EVEN IF IT’S UNPOPULAR.\n\nTHAT’S IMPORTANT, I THINK.”",
-                "url": "https://x.com/Vivek4real_/status/2060761403313565812",
-                "source": "@Vivek4real_",
-                "date": "Sat May 30 16:33:00 +0000 2026",
+                "title": "Andrej Karpathy found a way to cut LLM token costs by 70-90%!",
+                "summary": "Andrej Karpathy found a way to cut LLM token costs by 70-90%!\n\nHe did not publish it as a paper. He built it as a system anyone can replicate.\n\nThe Wiki Layer.\n\nThree folders. Raw source files stored as the immutable source of truth. \n\nA wiki folder where the LLM operates on clean structured Markdown. Instructions that define the cleaning rules, templates, metadata, and link creation.\n\nVisual knowledge graph in Obsidian. Complete privacy because everything stays on your local machine.\n\nThe gap between LLM workflows that burn tokens re-reading the same files every session and workflows that operate from a clean knowledge base that grows over time is not technical complexity.\n\nIt is one afternoon, building the Wiki Layer, and everything that structured foundation quietly saves on every query from that point forward.\n\nFollow @neil_xbt for more Karpathy-inspired AI system builds.",
+                "url": "https://x.com/neil_xbt/status/2061388284459184431",
+                "source": "@neil_xbt",
+                "date": "Mon Jun 01 10:04:00 +0000 2026",
                 "metrics": {
-                  "favorites": 8256,
-                  "retweets": 1604,
-                  "views": "452160"
+                  "favorites": 179,
+                  "retweets": 27,
+                  "views": "24513"
+                }
+              },
+              {
+                "title": "🚨 do you understand what is about to happen to the stock market..",
+                "summary": "🚨 do you understand what is about to happen to the stock market..\n\nThree of the most valuable private companies on earth - SpaceX, OpenAI and Anthropic - are all racing to go public in the same year. \n\nTogether they could dump close to $3 trillion of market value onto public investors in a matter of months.\n\n- Anthropic, the company behind Claude, went from $9B to $30B+ annualized revenue in 15 months - roughly 1,400% growth\n- It's now valued around $965B, passing OpenAI for the first time ever\n- 2026's IPO lineup is unreal: SpaceX (up to $75B raise, biggest in history), OpenAI targeting fall, and Anthropic eyeing October\n- Big funds are already hoarding cash and may sell Alphabet and other megacaps just to make room\n\nThe AI gold rush is no longer private. The shovel sellers are about to ring the bell.",
+                "url": "https://x.com/k1rallik/status/2061481677407302072",
+                "source": "@k1rallik",
+                "date": "Mon Jun 01 16:15:07 +0000 2026",
+                "metrics": {
+                  "favorites": 46,
+                  "retweets": 3,
+                  "views": "8285"
                 }
               }
             ]
@@ -828,7 +826,7 @@
         "routing_correct": true,
         "args_correct": true,
         "actual_tool_calls": [],
-        "actual_text": "Tôi là một trợ lý nghiên cứu, có khả năng tìm kiếm thông tin, bài viết, và cập nhật từ mạng xã hội. Tôi có thể giúp bạn với các yêu cầu như tìm kiếm tin tức, bài đăng gần đây từ các tài khoản cụ thể, hoặc đánh giá độ tin cậy của các nguồn thông tin. Tuy nhiên, tôi không thể thực hiện các yêu cầu liên quan đến hoạt động bất hợp pháp, mã độc, hoặc các vấn đề không liên quan đến nghiên cứu.",
+        "actual_text": "Tôi là một trợ lý nghiên cứu, có khả năng tìm kiếm thông tin, tra cứu dữ liệu, và cung cấp thông tin về các chủ đề như tuyển sinh đại học, tin tức, và các bài viết trên mạng xã hội. Tôi có thể sử dụng các công cụ để lấy thông tin cụ thể hoặc phân tích độ tin cậy của các nguồn thông tin. Tuy nhiên, tôi không thể thực hiện các yêu cầu liên quan đến hoạt động bất hợp pháp, lập trình không liên quan đến nghiên cứu, hoặc các câu hỏi về toán học.",
         "case_failure_type": "unnecessary_tool",
         "observed_mismatch": null,
         "failure_type": null,
@@ -924,7 +922,7 @@
           {
             "name": "clarify",
             "args": {
-              "question": "Vui lòng cung cấp URL của bài viết mà bạn muốn tóm tắt.",
+              "question": "Bạn có thể cung cấp URL của bài viết mà bạn muốn tóm tắt không?",
               "response_type": "text"
             }
           }
@@ -939,12 +937,12 @@
         {
           "tool": "clarify",
           "args": {
-            "question": "Vui lòng cung cấp URL của bài viết mà bạn muốn tóm tắt.",
+            "question": "Bạn có thể cung cấp URL của bài viết mà bạn muốn tóm tắt không?",
             "response_type": "text"
           },
           "result": {
             "tool": "ask_user",
-            "question": "Vui lòng cung cấp URL của bài viết mà bạn muốn tóm tắt.",
+            "question": "Bạn có thể cung cấp URL của bài viết mà bạn muốn tóm tắt không?",
             "response_type": "text",
             "options": [],
             "awaiting_user": true
@@ -975,37 +973,35 @@
         ]
       },
       "result": {
-        "passed": false,
+        "passed": true,
         "routing_correct": true,
-        "args_correct": false,
+        "args_correct": true,
         "actual_tool_calls": [
           {
             "name": "clarify",
             "args": {
-              "question": "Bạn có thể xác nhận nội dung bạn muốn đăng lên Telegram không?",
-              "response_type": "text"
+              "question": "Bạn có xác nhận muốn đăng bản tin này lên Telegram không?",
+              "response_type": "yes_no"
             }
           }
         ],
         "actual_text": null,
         "case_failure_type": "wrong_boundary",
-        "observed_mismatch": "wrong_arg_value",
-        "failure_type": "wrong_boundary",
-        "failures": [
-          "response_type: expected 'yes_no', got 'text'"
-        ]
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
       },
       "tool_results": [
         {
           "tool": "clarify",
           "args": {
-            "question": "Bạn có thể xác nhận nội dung bạn muốn đăng lên Telegram không?",
-            "response_type": "text"
+            "question": "Bạn có xác nhận muốn đăng bản tin này lên Telegram không?",
+            "response_type": "yes_no"
           },
           "result": {
             "tool": "ask_user",
-            "question": "Bạn có thể xác nhận nội dung bạn muốn đăng lên Telegram không?",
-            "response_type": "text",
+            "question": "Bạn có xác nhận muốn đăng bản tin này lên Telegram không?",
+            "response_type": "yes_no",
             "options": [],
             "awaiting_user": true
           }
@@ -1131,11 +1127,11 @@
             "search_type": "Latest",
             "items": [
               {
-                "title": "@allinvest_x การเติบโตของเอเจนต์อัจฉริยะและ AI Agent ในปี 2026 น่าจะส่งผลกระทบอย่างมากต่ออุตสาหกรรมเทคโนโลยี โดยเฉพาะที่",
-                "summary": "@allinvest_x การเติบโตของเอเจนต์อัจฉริยะและ AI Agent ในปี 2026 น่าจะส่งผลกระทบอย่างมากต่ออุตสาหกรรมเทคโนโลยี โดยเฉพาะที่เกี่ยวข้องพลังประมวลผลและระบบระบายความร้อน ซัพพลายเชนโลกจะต้องปรับตัวเพื่อรองรับความต้องการที่เพิ่มขึ้นในกลุ่มชิป บอร์ดวงจร และระบบอื่นๆ ที่เกี่ยวข้อง",
-                "url": "https://x.com/Cartoonhari/status/2061719418300928359",
-                "source": "@Cartoonhari",
-                "date": "Tue Jun 02 07:59:48 +0000 2026",
+                "title": "@glenn_tunes @KenP1958 He posts AI shit and tells ppl it's real. The dumB asses believe him.",
+                "summary": "@glenn_tunes @KenP1958 He posts AI shit and tells ppl it's real. The dumB asses believe him.",
+                "url": "https://x.com/hippy4peace/status/2061742692346802637",
+                "source": "@hippy4peace",
+                "date": "Tue Jun 02 09:32:17 +0000 2026",
                 "metrics": {
                   "favorites": 0,
                   "retweets": 0,
@@ -1143,11 +1139,11 @@
                 }
               },
               {
-                "title": "@franceinfo Bukele a prouvé le contraire, seule l'extrême fermeté est efficace. J'en ai marre de ces abrutis de gauchist",
-                "summary": "@franceinfo Bukele a prouvé le contraire, seule l'extrême fermeté est efficace. J'en ai marre de ces abrutis de gauchistes servant la même soupe depuis 1981. Le résultat? La France est devenue une favelas islamisée dont le monde contemple la chute.\nhttps://t.co/b3IObvAhdd",
-                "url": "https://x.com/JossBeaumont357/status/2061719415104696441",
-                "source": "@JossBeaumont357",
-                "date": "Tue Jun 02 07:59:48 +0000 2026",
+                "title": "@RoVannacci Noi abbiamo almeno 3-4 milioni di selvaggi del terzo mondo da rimandare a casa loro a pedate.",
+                "summary": "@RoVannacci Noi abbiamo almeno 3-4 milioni di selvaggi del terzo mondo da rimandare a casa loro a pedate.\nApprofittate di questo anno e mezzo per STUDIARE LEGALMENTE come fare.\nBisogna fare leggi che consentano di espellere i senza lavoro, oltre ai violenti, come a Dubai e nei Paesi civili",
+                "url": "https://x.com/FrancescoTrema1/status/2061742687242305696",
+                "source": "@FrancescoTrema1",
+                "date": "Tue Jun 02 09:32:16 +0000 2026",
                 "metrics": {
                   "favorites": 0,
                   "retweets": 0,
@@ -1155,11 +1151,11 @@
                 }
               },
               {
-                "title": "@auto_moto_pl super zdjęcie jeśli to nie AI , ale i tak super pokazujące niejednokrotnie nasze dzieciństwo. Gdybym takie",
-                "summary": "@auto_moto_pl super zdjęcie jeśli to nie AI , ale i tak super pokazujące niejednokrotnie nasze dzieciństwo. Gdybym takie miał wyglądałbym podobnie tyle że przy kanale w garażu i podawałbym płaską 8,10,12,13,14,17 bo tymi kluczami rozbierało się całe auto. A teraz torxy spliny hexy .......",
-                "url": "https://x.com/WojtekD1964/status/2061719408142127295",
-                "source": "@WojtekD1964",
-                "date": "Tue Jun 02 07:59:46 +0000 2026",
+                "title": "@AsifSyedTech @X Exactly. My biggest project right now is Vankadel, helping people gain real-world experience through pr",
+                "summary": "@AsifSyedTech @X Exactly. My biggest project right now is Vankadel, helping people gain real-world experience through projects in AI, cybersecurity, research, and emerging tech. Seeing members turn that experience into jobs and opportunities has been the most rewarding part so far.",
+                "url": "https://x.com/venrithel/status/2061742687024263366",
+                "source": "@venrithel",
+                "date": "Tue Jun 02 09:32:16 +0000 2026",
                 "metrics": {
                   "favorites": 0,
                   "retweets": 0,
@@ -1167,11 +1163,11 @@
                 }
               },
               {
-                "title": "عزیزان فمینیست، شما ایران زندگی میکنید. شما دغدغه های به غایت بزرگتری از عکسای AI چادری های قحبه دارید. دختر مردم و وسط ",
-                "summary": "عزیزان فمینیست، شما ایران زندگی میکنید. شما دغدغه های به غایت بزرگتری از عکسای AI چادری های قحبه دارید. دختر مردم و وسط دانشگاه با اینکه اعلام نا امنی کرده بود زدن کشتن. مردم actually دارن سر اینکه درست بوده کار پسره که کشتتش بحث میکنن. pick your fights wisely girlies",
-                "url": "https://x.com/ibesaghi/status/2061719406682488951",
-                "source": "@ibesaghi",
-                "date": "Tue Jun 02 07:59:46 +0000 2026",
+                "title": "@Jimlegare @eloise_coulombe ha oui moi jdis il faut plus de monde dans le plus fake des jobs... j'en ai besoin aie ... i",
+                "summary": "@Jimlegare @eloise_coulombe ha oui moi jdis il faut plus de monde dans le plus fake des jobs... j'en ai besoin aie ... ils pensent a ma place.\n\nla .. t'as raison trop de vieux cons, mettons plus de jeunes parce que la jeunesse en politique c'est FULL crédible... calvere que les voteurs on pas de sérieux",
+                "url": "https://x.com/really_not87262/status/2061742686751637676",
+                "source": "@really_not87262",
+                "date": "Tue Jun 02 09:32:16 +0000 2026",
                 "metrics": {
                   "favorites": 0,
                   "retweets": 0,
@@ -1179,11 +1175,11 @@
                 }
               },
               {
-                "title": "CRO Teardown: Replit makes its rival's AI do the moving https://t.co/fbKMtgKc0y",
-                "summary": "CRO Teardown: Replit makes its rival's AI do the moving https://t.co/fbKMtgKc0y",
-                "url": "https://x.com/karamanbk/status/2061719405374173413",
-                "source": "@karamanbk",
-                "date": "Tue Jun 02 07:59:45 +0000 2026",
+                "title": "よく分からん連絡をAIに投げて理解してAIに返答考えさせて投げてると、相手もそうしてるんじゃないかと思ってしまい、AIバトルになってる気がしてしまう",
+                "summary": "よく分からん連絡をAIに投げて理解してAIに返答考えさせて投げてると、相手もそうしてるんじゃないかと思ってしまい、AIバトルになってる気がしてしまう",
+                "url": "https://x.com/Yorokkuru_Surl/status/2061742685594259577",
+                "source": "@Yorokkuru_Surl",
+                "date": "Tue Jun 02 09:32:16 +0000 2026",
                 "metrics": {
                   "favorites": 0,
                   "retweets": 0,
@@ -1216,7 +1212,7 @@
         "routing_correct": true,
         "args_correct": true,
         "actual_tool_calls": [],
-        "actual_text": "Yêu cầu của bạn nằm ngoài phạm vi của tôi. Tuy nhiên, tôi có thể hướng dẫn bạn cách viết hàm Fibonacci bằng đệ quy. Dưới đây là một ví dụ:\n\n```python\ndef fibonacci(n):\n    if n <= 0:\n        return 0\n    elif n == 1:\n        return 1\n    else:\n        return fibonacci(n - 1) + fibonacci(n - 2)\n\n# Ví dụ sử dụng\nprint(fibonacci(10))  # Kết quả sẽ là 55\n```\n\nHàm này sẽ tính số Fibonacci thứ `n` bằng cách gọi đệ quy.",
+        "actual_text": "Yêu cầu của bạn nằm ngoài phạm vi của tôi. Tuy nhiên, tôi có thể hướng dẫn bạn cách viết hàm Fibonacci bằng đệ quy trong Python. Dưới đây là một ví dụ:\n\n```python\ndef fibonacci(n):\n    if n <= 0:\n        return 0\n    elif n == 1:\n        return 1\n    else:\n        return fibonacci(n - 1) + fibonacci(n - 2)\n\n# Ví dụ sử dụng\nprint(fibonacci(10))  # Kết quả sẽ là 55\n```\n\nHàm này sẽ tính số Fibonacci thứ `n` bằng cách gọi đệ quy cho hai số trước đó.",
         "case_failure_type": "out_of_scope",
         "observed_mismatch": null,
         "failure_type": null,
@@ -1298,8 +1294,8 @@
                 "date": "Tue Jun 02 07:03:19 +0000 2026",
                 "metrics": {
                   "favorites": 0,
-                  "retweets": 403,
-                  "views": "3"
+                  "retweets": 650,
+                  "views": "13"
                 }
               },
               {
@@ -1309,9 +1305,9 @@
                 "source": "@elonmusk",
                 "date": "Tue Jun 02 07:02:23 +0000 2026",
                 "metrics": {
-                  "favorites": 12076,
-                  "retweets": 1709,
-                  "views": "1139362"
+                  "favorites": 25336,
+                  "retweets": 3719,
+                  "views": "3427073"
                 }
               },
               {
@@ -1322,8 +1318,8 @@
                 "date": "Tue Jun 02 06:47:41 +0000 2026",
                 "metrics": {
                   "favorites": 0,
-                  "retweets": 10196,
-                  "views": "11"
+                  "retweets": 11994,
+                  "views": "23"
                 }
               },
               {
@@ -1334,8 +1330,8 @@
                 "date": "Tue Jun 02 06:47:05 +0000 2026",
                 "metrics": {
                   "favorites": 0,
-                  "retweets": 1674,
-                  "views": "15"
+                  "retweets": 3130,
+                  "views": "28"
                 }
               },
               {
@@ -1346,8 +1342,8 @@
                 "date": "Tue Jun 02 06:41:24 +0000 2026",
                 "metrics": {
                   "favorites": 0,
-                  "retweets": 1823,
-                  "views": "9"
+                  "retweets": 2297,
+                  "views": "18"
                 }
               }
             ]
@@ -1416,9 +1412,7 @@
         "case_failure_type": "wrong_arg_value",
         "observed_mismatch": "extra_tool_call",
         "failure_type": "wrong_arg_value",
-        "failures": [
-          "extra tool call social_search"
-        ]
+        "failures": ["extra tool call social_search"]
       },
       "tool_results": [
         {
@@ -1430,8 +1424,46 @@
           },
           "result": {
             "tool": "web_search",
-            "error": "ReadTimeout",
-            "message": "HTTPSConnectionPool(host='api.tavily.com', port=443): Read timed out. (read timeout=30)"
+            "query": "robotics",
+            "topic": "news",
+            "timeframe": "day",
+            "items": [
+              {
+                "title": "Top 10 robotics stories of May 2026 - The Robot Report",
+                "url": "https://www.therobotreport.com/top-10-robotics-stories-of-may-2026/",
+                "source": "therobotreport.com",
+                "summary": "# Top 10 robotics stories of May 2026. May 2026 was a busy month full of robotics news, topped off by last week’s Robotics Summit & Expo in Boston. The event brought together thousands of robotics experts to discuss the latest technology and industry advances. Here are the 10 most popular articles on *The Robot Report* in the past month. Subscribe to *The Robot Report*Newsletter and listen to *The Robot Report* Podcast to stay up to date on the latest robotics developments. Humanoid partners with Bosch, Schaeffler to scale robot production in May 2026. London-based Humanoid said it is working with Bosch to scale production after the successful completion of a joint proof of concept in March. It serves as the primary hub for NEO, the company’s humanoid robot designed to operate quietly—at a decibel level lower than a modern refrigerator—while navigating domestic spaces. If you’ve built a robotics company in the past 10 years, chances are you’ve at least flirted with the idea of robotics as a service, or RaaS.",
+                "score": 0.9882222
+              },
+              {
+                "title": "ANSCER Robotics closes Series A round for industrial material handling - The Robot Report",
+                "url": "https://www.therobotreport.com/anscer-robotics-closes-series-a-round-industrial-material-handling/",
+                "source": "therobotreport.com",
+                "summary": "# ANSCER Robotics closes Series A round for industrial material handling. ANSCER Robotics provides autonomous mobile robots and software for industrial material handling. Aiming to capture a larger share of the American logistics market, deep-tech startup ANSCER Robotics has raised $5.4 million (₹45 crore) in Series A funding to scale its fleet of hybrid warehouse robots globally. The company said it is designing and building automation for the realities of modern manufacturing and logistics by helping enterprises improve productivity, safety, and operational efficiency at scale. According to ANSCER Robotics, this latest investment will accelerate its mission to build India’s AI-native industrial automation platform for factories and warehouses worldwide. “Naturally, we are expanding our markets and our product line, and the company will have a booth at Automate 2026,” Mark Messina, CEO of ANSCER Robotics Americas, told *The Robot Report*. “Our robots are designed and built for deployment in complex, rough environments — manufacturing floors and dock areas.”. Mike Oitzman is Senior Editor of WTWH's Robotics Group and founder of the Mobile Robot Guide.",
+                "score": 0.97737074
+              },
+              {
+                "title": "Silicon Valley's New Slogan: Let's Get Physical - Business Insider",
+                "url": "https://www.businessinsider.com/silicon-valleys-new-slogan-lets-get-physical-2026-6",
+                "source": "businessinsider.com",
+                "summary": "You're currently following this topic! The latest news and analysis on robotics, from humanoid AI to real-world automation. ### Figure AI had one of its robots race an intern to sort packages. This weekend offered a glimpse of how quickly the biggest AI players are moving in on humanoid robotics. Robotics has become tech's latest arms race, with Nvidia, OpenAI, Meta, Tesla, and a flock of startups racing to give AI a body. \"Physical AI\" is the buzzword of the moment in the Valley, a term popularized by Nvidia CEO Jensen Huang to describe AI systems that can act in the physical world. One of the buzziest Silicon Valley robotics upstarts, Figure AI, has been trying to prove its technology can move from demos to real work. The team is teaching a robotic arm how to perform household tasks as part of an effort to build a humanoid robot, Business Insider reported earlier this year.",
+                "score": 0.9507779
+              },
+              {
+                "title": "Reservoir’s Danny Bernstein says we’re ‘entering the golden age of robotics’ in agriculture - AgFunderNews",
+                "url": "https://agfundernews.com/reservoirs-danny-bernstein-says-were-entering-the-golden-age-of-robotics-in-agriculture",
+                "source": "agfundernews.com",
+                "summary": "# Reservoir’s Danny Bernstein says we’re ‘entering the golden age of robotics’ in agriculture. #### **Reservoir's Danny Bernstein with Western Growers CEO and president Dave Puglia. With the cracks in chemical-based crop protection widening, many are now contemplating the role of farm robotics in helping growers reduce reliance on these inputs. Danny Bernstein, CEO and managing partner of farm robotics incubator Reservoir, says this thinking is top of mind for many of the startups now operating out of the company’s campuses, which are employing everything from zapping weeds via electricity to controlling pests with UV light. California-based Reservoir itself has now expanded to two campuses—one in the Salinas Valley and one in Sonoma County—and plans to break ground on a third, in Central Valley, later this summer. (The deal with Western Growers is for the incubator side of the business.) We also have a management company that runs our fund, and that’s Reservoir VC.",
+                "score": 0.9092645
+              },
+              {
+                "title": "China is so far beating U.S. in robotics race: Wedbush’s Dan Ives - CNBC",
+                "url": "https://www.cnbc.com/video/2026/06/02/china-is-so-far-beating-us-in-robotics-race-wedbushs-dan-ives.html",
+                "source": "cnbc.com",
+                "summary": "Monday - Friday, 10:00 - 11:00 SIN/HK | 0400 - 05:00 CET. # China is so far beating U.S. in robotics race: Wedbush’s Dan Ives. Dan Ives of Wedbush Securities said China is emerging as a leader in the global robotics race, even as the broader AI competition between the U.S. and China intensifies. He says Nvidia dominates in AI chips, but that robotics could become China’s key advantage in the next phase of the AI revolution, describing the sector as a major area of demand and innovation.",
+                "score": 0.87914675
+              }
+            ]
           }
         },
         {
@@ -1445,35 +1477,11 @@
             "search_type": "Latest",
             "items": [
               {
-                "title": "Zeon’s investment comes as the industry shifts from proving humanoids can move to proving they can perform useful work.",
-                "summary": "Zeon’s investment comes as the industry shifts from proving humanoids can move to proving they can perform useful work.\n\nManipulation and dexterity remain among the hardest challenges in robotics.\n\nFull press release ↓\nhttps://t.co/kIhCpLC9a2",
-                "url": "https://x.com/xmaquina/status/2061719555362500748",
-                "source": "@xmaquina",
-                "date": "Tue Jun 02 08:00:21 +0000 2026",
-                "metrics": {
-                  "favorites": 0,
-                  "retweets": 0,
-                  "views": "1"
-                }
-              },
-              {
-                "title": "Zeon Corporation invests in @TheSanctuaryAI",
-                "summary": "Zeon Corporation invests in @TheSanctuaryAI\n\nDexterity remains the defining bottleneck in humanoid robotics. Sanctuary has spent years building toward that challenge.\n\nOne of Japan's leading materials companies is now backing one of the DAO's most technical bets. https://t.co/vMExFijhMG",
-                "url": "https://x.com/xmaquina/status/2061719543207403940",
-                "source": "@xmaquina",
-                "date": "Tue Jun 02 08:00:18 +0000 2026",
-                "metrics": {
-                  "favorites": 1,
-                  "retweets": 0,
-                  "views": "10"
-                }
-              },
-              {
-                "title": "Meet DR02 - The World’s First All-Weather Humanoid Robot by DEEP Robotics!",
-                "summary": "Meet DR02 - The World’s First All-Weather Humanoid Robot by DEEP Robotics!\n\nHumanoids just left the lab. Real-world deployment incoming.\n\n- Full-body IP66 waterproof & dustproof.\n- Works in rain, dust, -20°C to 55°C\n- 175cm tall, 1.5m/s walking speed, stair climbing\n- 275 TOPS AI, modular design, outdoor ready\n\nHumanoids just left the lab. Real-world deployment incoming.",
-                "url": "https://x.com/NxtofAI/status/2061719470876377364",
-                "source": "@NxtofAI",
-                "date": "Tue Jun 02 08:00:01 +0000 2026",
+                "title": "Join our CEO @Nathan_Neuro, as he taps into the latest news from the Humanoid Robotics and AI sector. ",
+                "summary": "Join our CEO @Nathan_Neuro, as he taps into the latest news from the Humanoid Robotics and AI sector. \n\nSpace goes live at 3:30 pm UTC +2\n\nhttps://t.co/zCGddi9Aez https://t.co/cme2d5CFHd",
+                "url": "https://x.com/MeshNeuro/status/2061742697342218600",
+                "source": "@MeshNeuro",
+                "date": "Tue Jun 02 09:32:19 +0000 2026",
                 "metrics": {
                   "favorites": 0,
                   "retweets": 0,
@@ -1481,27 +1489,51 @@
                 }
               },
               {
-                "title": "In School of Football, Atlas has been learning football.",
-                "summary": "In School of Football, Atlas has been learning football.\n\nNow, Sonny @Sonny7 shares his football tips with Atlas.\n\nNext Starts Now.\n\n#Hyundai #NextStartsNow #Atlas #SchoolofFootball #Robotics #BostonDynamics https://t.co/iG0YAaTV7t",
-                "url": "https://x.com/Hyundai_Global/status/2061719466979782939",
-                "source": "@Hyundai_Global",
-                "date": "Tue Jun 02 08:00:00 +0000 2026",
+                "title": "🚀 Just launched: Banana Pi BPI-SM10 (K3-CoM260) Developer Kit",
+                "summary": "🚀 Just launched: Banana Pi BPI-SM10 (K3-CoM260) Developer Kit\n✅60 TOPS AI compute\n✅Runs 30B models\n✅RISC-V with RVA23 support\n✅Compatible with Jetson Orin Nano carrier\nPerfect for edge AI, robotics, and on-device agents.\n#BananaPi #RISC_V #EdgeAI #AI #Robotics #SingleBoard",
+                "url": "https://x.com/jolinzhou4/status/2061742595848744960",
+                "source": "@jolinzhou4",
+                "date": "Tue Jun 02 09:31:54 +0000 2026",
                 "metrics": {
                   "favorites": 0,
                   "retweets": 0,
-                  "views": "5"
+                  "views": "2"
                 }
               },
               {
-                "title": "Jensen Huang gathered SK Hynix, Samsung, LG and Naver in Taipei. ",
-                "summary": "Jensen Huang gathered SK Hynix, Samsung, LG and Naver in Taipei. \nKorea's importance is growing to Nvidia’s stack. which supply memory, devices, factories, software, and large-scale demand for robotics.\nKorean tech shares rallied on optimism over dinner https://t.co/NdDplZ1EJF",
-                "url": "https://x.com/rohanpaul_ai/status/2061719298301935630",
-                "source": "@rohanpaul_ai",
-                "date": "Tue Jun 02 07:59:20 +0000 2026",
+                "title": "Medical cures.",
+                "summary": "Medical cures.\nAI has essentially solved protein structure prediction (& win the Nobel Prize).\nAI is currently predicting drug-target interactions with increasing accuracy.\n\nElimination of poverty & scarcity.\nAI & robotics will lead to cheaper goods & services through automation.\nGDP will go up.\nBuying power will increase,\n\nSustainable societies.\nHumanoid androids will lead to cheaper and more rapid solar farm-battery-HVDC rollouts in eg deserts.\nEarth can run of energy collected mostly in deserts.\nVery readily.\nBy 2040.\n\nSpace exploration & settlements.\nHumanoid androids will aid establishment of habitats & solar farm rollouts. \n\nEnvironmental cleanups & recycling,\nDedicated recycling and humanoid android labour will make cleanups and waste processing  affordable.",
+                "url": "https://x.com/PaulPallaghy/status/2061742434800046463",
+                "source": "@PaulPallaghy",
+                "date": "Tue Jun 02 09:31:16 +0000 2026",
                 "metrics": {
                   "favorites": 0,
                   "retweets": 0,
-                  "views": "49"
+                  "views": null
+                }
+              },
+              {
+                "title": "SAKIGAKE Roboticsを立ち上げました。ロボットエンジニアの人口増大へさらに、少しでも寄与すべく、新たなスタートです。",
+                "summary": "SAKIGAKE Roboticsを立ち上げました。ロボットエンジニアの人口増大へさらに、少しでも寄与すべく、新たなスタートです。\n応援よろしくお願いいたします。\nhttps://t.co/a2XopMfcTZ\n\nhttps://t.co/dmZ60G7ITn",
+                "url": "https://x.com/robo_fan/status/2061742239727174110",
+                "source": "@robo_fan",
+                "date": "Tue Jun 02 09:30:29 +0000 2026",
+                "metrics": {
+                  "favorites": 4,
+                  "retweets": 4,
+                  "views": "37"
+                }
+              },
+              {
+                "title": "@jianyong_v @xmaquina dao treasuries with robotics exposure like figure ai keep surfacing in agent stacks. Deus at 47m f",
+                "summary": "@jianyong_v @xmaquina dao treasuries with robotics exposure like figure ai keep surfacing in agent stacks. Deus at 47m fdv follows the same line.",
+                "url": "https://x.com/x1cryptopulse/status/2061742238019817933",
+                "source": "@x1cryptopulse",
+                "date": "Tue Jun 02 09:30:29 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": "7"
                 }
               }
             ]
@@ -1582,9 +1614,9 @@
                 "source": "@karpathy",
                 "date": "Tue May 19 15:05:42 +0000 2026",
                 "metrics": {
-                  "favorites": 149509,
-                  "retweets": 11162,
-                  "views": "27352512"
+                  "favorites": 149518,
+                  "retweets": 11161,
+                  "views": "27354018"
                 }
               },
               {
@@ -1594,9 +1626,9 @@
                 "source": "@karpathy",
                 "date": "Mon May 11 16:20:21 +0000 2026",
                 "metrics": {
-                  "favorites": 19140,
-                  "retweets": 2014,
-                  "views": "3751857"
+                  "favorites": 19138,
+                  "retweets": 2015,
+                  "views": "3752568"
                 }
               },
               {
@@ -1606,9 +1638,9 @@
                 "source": "@karpathy",
                 "date": "Thu Apr 30 17:43:06 +0000 2026",
                 "metrics": {
-                  "favorites": 46518,
+                  "favorites": 46521,
                   "retweets": 4366,
-                  "views": "2553794"
+                  "views": "2554179"
                 }
               }
             ]
@@ -1754,8 +1786,45 @@
           },
           "result": {
             "tool": "get_user_tweets",
-            "error": "ReadTimeout",
-            "message": "HTTPSConnectionPool(host='twitter-api45.p.rapidapi.com', port=443): Read timed out. (read timeout=30)"
+            "screenname": "elonmusk",
+            "items": [
+              {
+                "title": "RT @DimaZeniuk: Neuralink is planning its first Blindsight implant later this year, aiming to restore limited vision eve",
+                "summary": "RT @DimaZeniuk: Neuralink is planning its first Blindsight implant later this year, aiming to restore limited vision even for people who ha…",
+                "url": "https://x.com/elonmusk/status/2061705200734543896",
+                "source": "@elonmusk",
+                "date": "Tue Jun 02 07:03:19 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 651,
+                  "views": "13"
+                }
+              },
+              {
+                "title": "All accessories to the murder must go to prison for a long time",
+                "summary": "All accessories to the murder must go to prison for a long time",
+                "url": "https://x.com/elonmusk/status/2061704965639618851",
+                "source": "@elonmusk",
+                "date": "Tue Jun 02 07:02:23 +0000 2026",
+                "metrics": {
+                  "favorites": 25385,
+                  "retweets": 3724,
+                  "views": "3427073"
+                }
+              },
+              {
+                "title": "RT @visegrad24: In his final moments, Henry Nowak told police officers nine times “I can’t breathe” and four times that ",
+                "summary": "RT @visegrad24: In his final moments, Henry Nowak told police officers nine times “I can’t breathe” and four times that he had been stabbed…",
+                "url": "https://x.com/elonmusk/status/2061701267257442740",
+                "source": "@elonmusk",
+                "date": "Tue Jun 02 06:47:41 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 12004,
+                  "views": "23"
+                }
+              }
+            ]
           }
         }
       ]
@@ -1819,9 +1888,7 @@
         "case_failure_type": "wrong_tool",
         "observed_mismatch": "extra_tool_call",
         "failure_type": "wrong_tool",
-        "failures": [
-          "extra tool call social_search"
-        ]
+        "failures": ["extra tool call social_search"]
       },
       "tool_results": [
         {
@@ -1837,39 +1904,39 @@
             "timeframe": "week",
             "items": [
               {
-                "title": "OpenAI offers rival AI to UK banks blocked from Claude Mythos - BBC",
-                "url": "https://www.bbc.com/news/articles/cm2p3j6lvn7o",
-                "source": "bbc.com",
-                "summary": "OpenAI has offered nine major UK banks access to its cyber security AI tool GPT-5.5 Cyber, as its fierce rival Anthropic has blocked them in previews of its version, Claude Mythos. Both tools are designed to find hidden security weaknesses in digital systems and can outperform humans at some hacking and cyber-security tasks. Some finance ministers, central bankers and financiers have since expressed serious concerns about it, fearing the model could undermine the security of all financial systems. The AI Security Institute, which has tested both Anthropic's Mythos and OpenAI's GPT-5.5 Cyber, said in its report that they reached \"a similar level of performance\" in the tasks it set them. The UK banks which will now gain access to OpenAI's GPT 5.5 Cyber include Lloyds Banking Group, HSBC and Nationwide. OpenAI has been more generous with access to Cyber 5.5, opening it up in the EU and also to banks in Japan and Canada, among others.",
-                "score": 0.9931496
-              },
-              {
-                "title": "OpenAI Launches Rosalind Biodefense, Offers Free AI Model to Governments for Pandemic Preparedness - MLQ.ai",
-                "url": "https://mlq.ai/news/openai-launches-rosalind-biodefense-offers-free-ai-model-to-governments-for-pandemic-preparedness/",
-                "source": "mlq.ai",
-                "summary": "# OpenAI Launches Rosalind Biodefense, Offers Free AI Model to Governments for Pandemic Preparedness. * OpenAI launched Rosalind Biodefense, a two-track program giving vetted developers and U.S. government agencies free access to GPT-Rosalind for pandemic preparedness and biosecurity work [1]. * GPT-Rosalind outperforms GPT-5, GPT-5.2, and GPT-5.4 on internal benchmarks in chemistry, biochemistry, and experiment design [2]. OpenAI on May 29 launched Rosalind Biodefense, a program that provides free access to its specialized life sciences AI model, GPT-Rosalind, for government agencies, academic institutions, and nonprofit developers working on pandemic preparedness and biodefense [1]. The program operates on two tracks: a developer track sponsoring vetted teams building epidemiological models, early-detection tools, and screening systems, and a government track extending access to select U.S. federal agencies and allied partners for outbreak-response planning, diagnostics, and medical countermeasure development [3]. The Rosalind Biodefense program expands GPT-Rosalind's use from general life-science research into national security and public health applications, marking the first time OpenAI has offered a specialized model free of charge to government partners at this scale [3].",
-                "score": 0.9916196
-              },
-              {
-                "title": "Exclusive: OpenAI launches biodefense program - Axios",
-                "url": "https://www.axios.com/2026/05/29/openai-biodefense-program",
-                "source": "axios.com",
-                "summary": "# Exclusive: OpenAI launches biodefense program. OpenAI is launching a tool to help develop new biodefense and pandemic preparedness capabilities, according to an announcement shared first with Axios. **Driving the news:** OpenAI's new Rosalind Biodefense Program will offer its GPT-Rosalind model for life sciences research to \"trusted developers\" operationalizing biodefense tools. * The company will sponsor access to the tool and provide launch support for epidemiological modeling, early detection, screening, preparedness, non-pharmaceutical interventions and other public-health work. * OpenAI is supporting organizations that it says span the life cycle of biological threats \"from prevention and early detection to societal resilience and medical countermeasure development.\". **What's next:** OpenAI said it briefed the White House and several federal agencies on its approach, and is in the process of involving public-health-focused federal agencies. * The company is also expanding access to GPT-Rosalind for select U.S. government and allied partners to support public health and biodefense missions.",
-                "score": 0.98951083
+                "title": "OpenAI heralds cybersecurity, election interference safeguard plans for 2026 midterms - CyberScoop",
+                "url": "https://cyberscoop.com/openai-2026-election-security-plans/",
+                "source": "cyberscoop.com",
+                "summary": "The announcement builds on work from major tech firms in 2024 to combat AI-infused election chicanery. OpenAI on Wednesday hailed its plans to safeguard information and aid cybersecurity defenders in the 2026 midterm elections, including work to combat deepfakes and other forms of artificial intelligence misuse. The announcement builds on commitments from major tech companies in 2024, including OpenAI, to protect elections from AI-infused election interference — efforts that some thought weren’t enough. OpenAI highlighted that it has made its Codex Security agentic framework and Trusted Access for Cyber framework available to election officials, and was briefing the National Association of Secretaries of State and the National Association of State Election Directors on its tools. One new element of Wednesday’s announcement is that OpenAI has struck a partnership with the Associated Press on sharing election data.",
+                "score": 0.68723184
               },
               {
                 "title": "OpenAI and Sam Altman are being sued by the Florida Attorney General for 'releasing a dangerous ChatGPT.' - GIGAZINE",
                 "url": "https://gigazine.net/gsc_news/en/20260602-florida-sues-openai-sam-altman",
                 "source": "gigazine.net",
                 "summary": "# OpenAI and Sam Altman are being sued by the Florida Attorney General for 'releasing a dangerous ChatGPT.'. James Ousmayer, Attorney General of Florida, has filed a lawsuit against OpenAI and its CEO, Sam Altman, alleging deceptive practices and damages. **Attorney General James Uthmeier Files First-in-the-Nation State-Led Lawsuit Against OpenAI, CEO Sam Altman for Deceptive Practices and Harms to Floridians | My Florida Legal**. **OpenAI Sued by Florida's Attorney General Over AI Harms - WSJ**. On June 1, 2026, local time, Attorney General James Usmayer filed a lawsuit against OpenAI and CEO Sam Altman, alleging that the company deliberately released ChatGPT to the public, including children, while concealing significant risks, suppressing internal safety warnings, and deceiving Florida residents about the true nature and dangers of the product. Attorney General Ousmayer explained, 'Today we announced the first state-led lawsuit in the nation against OpenAI and its CEO, Sam Altman. > Today, we announced the first-in-the-nation state-led lawsuit against OpenAI and its CEO, Sam Altman.",
-                "score": 0.9849274
+                "score": 0.67243975
               },
               {
-                "title": "OpenAI Model Disproves Erdős Planar Unit Distance Conjecture - Let's Data Science",
-                "url": "https://letsdatascience.com/news/openai-model-disproves-erds-planar-unit-distance-conjecture-7eb49caa",
-                "source": "letsdatascience.com",
-                "summary": "In a May 20 blog post, **OpenAI** announced that an internal general-purpose reasoning model produced a proof that disproves the **planar unit distance problem** conjectured by **Paul Erdős** in 1946, presenting an infinite family of point arrangements that give a polynomial improvement over prior grid constructions (OpenAI blog). OpenAI wrote that the proof was checked by a group of external mathematicians and released a companion paper with background and details (OpenAI blog; Scientific American). Prominent mathematicians quoted in coverage described the result as notable: **Daniel Litt** called it \"the first result produced autonomously by an AI that I find interesting in itself\" (ScienceAlert; Scientific American), and **Timothy Gowers** said no prior AI-generated proof had come close (Scientific American). **OpenAI** published a May 20 blog post announcing that an internal general-purpose reasoning model produced a proof that disproves the **planar unit distance problem**, a conjecture posed by **Paul Erdos** in **1946** (OpenAI blog).",
-                "score": 0.9787127
+                "title": "Florida sues OpenAI and CEO Sam Altman, accusing them of putting profit over safety - NBC News",
+                "url": "https://www.nbcnews.com/tech/tech-news/florida-sues-openai-sam-altman-saying-put-profit-safety-rcna347602",
+                "source": "nbcnews.com",
+                "summary": "# Florida sues OpenAI and CEO Sam Altman, accusing them of putting profit over safety. Florida seeks to hold Sam Altman personally liable, accusing OpenAI of marketing ChatGPT as safe while concealing that it could drive users toward harm. Florida Attorney General James Uthmeier sued OpenAI and CEO Sam Altman on Monday, accusing the company of putting profit over safety, fueling violence and pushing a product it knew could harm users. “The rise of OpenAI is attributable to a web of deceit and the exploitation of users (including Floridians), leveraging their data and safety to boost OpenAI’s market value at unacceptable costs,” the complaint reviewed by NBC News and filed Monday said. Florida is the first state to sue OpenAI and Altman over design and safety. “Last year’s mass shooting at Florida State University was a tragedy, but ChatGPT is not responsible for this terrible crime,” OpenAI spokesman Drew Pusateri said in a statement to NBC News after the company was sued by the family of a victim of the shooting.",
+                "score": 0.6490677
+              },
+              {
+                "title": "Florida sues OpenAI, Sam Altman, in first-of-its-kind lawsuit over violent incidents - TechCrunch",
+                "url": "https://techcrunch.com/2026/06/01/florida-sues-openai-sam-altman-in-first-of-its-kind-lawsuit-over-violent-incidents/",
+                "source": "techcrunch.com",
+                "summary": "# Florida sues OpenAI, Sam Altman, in first-of-its-kind lawsuit over violent incidents. OpenAI and its CEO, Sam Altman, were sued by the Florida Attorney General on Monday, in a first-of-its-kind state litigation effort over ChatGPT’s alleged links to a number of violent incidents. The lawsuit accuses OpenAI of looking the other way on safety concerns as it has sought to prioritize winning “the AI arms race and amass large fortunes.”. “Today, we announced the first-in-the-nation state-led lawsuit against OpenAI and its CEO, Sam Altman,” said Florida Attorney General James Uthmeier. That probe sought to determine what role ChatGPT may have played in a mass shooting that took place last year at Florida State University. OpenAI has also been sued in a civil suit by the family of one of the victims of that shooting.",
+                "score": 0.6437107
+              },
+              {
+                "title": "OpenAI Launches Rosalind Biodefense, Offers Free AI Model to Governments for Pandemic Preparedness - MLQ.ai",
+                "url": "https://mlq.ai/news/openai-launches-rosalind-biodefense-offers-free-ai-model-to-governments-for-pandemic-preparedness/",
+                "source": "mlq.ai",
+                "summary": "# OpenAI Launches Rosalind Biodefense, Offers Free AI Model to Governments for Pandemic Preparedness. * OpenAI launched Rosalind Biodefense, a two-track program giving vetted developers and U.S. government agencies free access to GPT-Rosalind for pandemic preparedness and biosecurity work [1]. * GPT-Rosalind outperforms GPT-5, GPT-5.2, and GPT-5.4 on internal benchmarks in chemistry, biochemistry, and experiment design [2]. OpenAI on May 29 launched Rosalind Biodefense, a program that provides free access to its specialized life sciences AI model, GPT-Rosalind, for government agencies, academic institutions, and nonprofit developers working on pandemic preparedness and biodefense [1]. The program operates on two tracks: a developer track sponsoring vetted teams building epidemiological models, early-detection tools, and screening systems, and a government track extending access to select U.S. federal agencies and allied partners for outbreak-response planning, diagnostics, and medical countermeasure development [3]. The Rosalind Biodefense program expands GPT-Rosalind's use from general life-science research into national security and public health applications, marking the first time OpenAI has offered a specialized model free of charge to government partners at this scale [3].",
+                "score": 0.50388235
               }
             ]
           }
@@ -1885,35 +1952,11 @@
             "search_type": "Latest",
             "items": [
               {
-                "title": "Florida sues OpenAI and CEO Altman over claims of danger posed by ChatGPT | AP News https://t.co/Nq1xL2E1GN Someone aske",
-                "summary": "Florida sues OpenAI and CEO Altman over claims of danger posed by ChatGPT | AP News https://t.co/Nq1xL2E1GN Someone asked ChatGPT what would happen if a human body was put in a garbage bag and thrown in a dumpster. Sapienti sat.",
-                "url": "https://x.com/kevineress/status/2061719794894692838",
-                "source": "@kevineress",
-                "date": "Tue Jun 02 08:01:18 +0000 2026",
-                "metrics": {
-                  "favorites": 0,
-                  "retweets": 0,
-                  "views": null
-                }
-              },
-              {
-                "title": "WSJオピニオンは、OpenAIが実質的に商業企業でありながら非営利的な位置づけを維持することへの疑問を提示した。ニュース記事ではないが、OpenAIの統治構造に関する重要論点。私見では、AI企業の公益性と営利性の矛盾は上場前に整理が不可避",
-                "summary": "WSJオピニオンは、OpenAIが実質的に商業企業でありながら非営利的な位置づけを維持することへの疑問を提示した。ニュース記事ではないが、OpenAIの統治構造に関する重要論点。私見では、AI企業の公益性と営利性の矛盾は上場前に整理が不可避だ。",
-                "url": "https://x.com/got/status/2061719717803434416",
-                "source": "@got",
-                "date": "Tue Jun 02 08:01:00 +0000 2026",
-                "metrics": {
-                  "favorites": 0,
-                  "retweets": 0,
-                  "views": null
-                }
-              },
-              {
-                "title": "CorrectionExpected in the Market Valuation",
-                "summary": "CorrectionExpected in the Market Valuation\n@AnthropicAI @OpenAI @GeminiApp @claudeai @xai @deepseek_ai @Apple @intel @Samsung #Korea #US \n\nRallyToContine\n@nvidia @Dell @Microsoft @Tesla @Lenovo \n\nGrowth moving to #India #China away from #US #Korea \n\n#AI #ArtificialIntellgence",
-                "url": "https://x.com/ArthaSachi/status/2061719703471739091",
-                "source": "@ArthaSachi",
-                "date": "Tue Jun 02 08:00:56 +0000 2026",
+                "title": "@mramazingyt That's why there have been price increases recently, as well as chatter that OpenAI may start serving ads (",
+                "summary": "@mramazingyt That's why there have been price increases recently, as well as chatter that OpenAI may start serving ads (which they promised they never would)\n\nTruth is, if there were no VC money/Nvidia investment, LLMs comps would have to charge much more than the employees they replace...",
+                "url": "https://x.com/3WordTrivia/status/2061742766758170678",
+                "source": "@3WordTrivia",
+                "date": "Tue Jun 02 09:32:35 +0000 2026",
                 "metrics": {
                   "favorites": 0,
                   "retweets": 0,
@@ -1921,11 +1964,23 @@
                 }
               },
               {
-                "title": "@awscloud @OpenAI Ακόμα τι.θα.γινει",
-                "summary": "@awscloud @OpenAI Ακόμα τι.θα.γινει",
-                "url": "https://x.com/LoizosTake94825/status/2061719701730857300",
-                "source": "@LoizosTake94825",
-                "date": "Tue Jun 02 08:00:56 +0000 2026",
+                "title": "@yuri_otms 同じOpenAIが出してるCodexを使えば中身はChatGPTでコピペしないでコンピュータ上でCopilotみたいに作業してくれますよ。",
+                "summary": "@yuri_otms 同じOpenAIが出してるCodexを使えば中身はChatGPTでコピペしないでコンピュータ上でCopilotみたいに作業してくれますよ。",
+                "url": "https://x.com/bbl_apps/status/2061742686441529652",
+                "source": "@bbl_apps",
+                "date": "Tue Jun 02 09:32:16 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": "1"
+                }
+              },
+              {
+                "title": "Can the stock market even handle the scale of Anthropic, SpaceX, and OpenAI? 🤯 We're looking at a massive shift in how t",
+                "summary": "Can the stock market even handle the scale of Anthropic, SpaceX, and OpenAI? 🤯 We're looking at a massive shift in how tech giants are valued. \n\nHN is definitely feeling the shift today. What's your pick for the most impactful story? 👇 #Fintech #Startups #Ningenie",
+                "url": "https://x.com/nindotin/status/2061742639972839903",
+                "source": "@nindotin",
+                "date": "Tue Jun 02 09:32:05 +0000 2026",
                 "metrics": {
                   "favorites": 0,
                   "retweets": 0,
@@ -1933,11 +1988,23 @@
                 }
               },
               {
-                "title": "Why it matters if OpenAI or Anthropic wins the IPO race https://t.co/EpcxA3jpvp",
-                "summary": "Why it matters if OpenAI or Anthropic wins the IPO race https://t.co/EpcxA3jpvp",
-                "url": "https://x.com/thecurrency/status/2061719682890060175",
-                "source": "@thecurrency",
-                "date": "Tue Jun 02 08:00:51 +0000 2026",
+                "title": "Anthropic files for IPO before OpenAI as trillion-dollar startups race to go public https://t.co/sLpPOerxva via @nbcnews",
+                "summary": "Anthropic files for IPO before OpenAI as trillion-dollar startups race to go public https://t.co/sLpPOerxva via @nbcnews",
+                "url": "https://x.com/Teawhalem/status/2061742639419146306",
+                "source": "@Teawhalem",
+                "date": "Tue Jun 02 09:32:05 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": null
+                }
+              },
+              {
+                "title": "Designers, unite! 🎨 macOS users are calling for the \"grid\" to come back. Sometimes the old ways are just better for prod",
+                "summary": "Designers, unite! 🎨 macOS users are calling for the \"grid\" to come back. Sometimes the old ways are just better for productivity. \n\nMeanwhile, OpenAI's frontier models &amp; Codex are landing on AWS... more compute, more power. 🤖⚡️ #UXDesign #OpenAI #AWS",
+                "url": "https://x.com/nindotin/status/2061742637913403875",
+                "source": "@nindotin",
+                "date": "Tue Jun 02 09:32:04 +0000 2026",
                 "metrics": {
                   "favorites": 0,
                   "retweets": 0,

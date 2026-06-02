@@ -1,5 +1,5 @@
 {
-  "run_id": "v3_B_base_openrouter_20260602T164527510338",
+  "run_id": "v3_B_base_openrouter_20260602T164452449345",
   "version": "v3",
   "artifact_version": "v3+pf24f02b68946+te37bcc2004c6",
   "prompt_hash": "f24f02b6894682d2ec48d7c50be3bf95e5e8b9d284e9d0f88c0d5cb4bbf738fe",
@@ -14,22 +14,18 @@
   "dataset_id": "day04_v2_research_base",
   "dataset_role": "base",
   "description": "Core eval cho research agent: routing đúng tool + đúng args, hỏi lại khi thiếu (ask_user), xác nhận trước khi gửi, và xử lý câu ngoài phạm vi / không cần tool. Chấm trên tool_calls + args (subset). KHÔNG sửa file này — chỉ thêm case vào eval_group.json.",
-  "generated_at": "2026-06-02T16:45:27",
+  "generated_at": "2026-06-02T16:44:52",
   "summary": {
     "total_cases": 20,
     "measured_cases": 20,
     "provider_error_cases": 0,
-    "passed_cases": 19,
-    "case_accuracy": 0.95,
+    "passed_cases": 20,
+    "case_accuracy": 1.0,
     "tool_routing_accuracy": 1.0,
-    "argument_accuracy": 0.95,
+    "argument_accuracy": 1.0,
     "multiturn_accuracy": 1.0,
-    "failure_counts": {
-      "missing_info": 1
-    },
-    "observed_mismatch_counts": {
-      "wrong_arg_value": 1
-    }
+    "failure_counts": {},
+    "observed_mismatch_counts": {}
   },
   "results": [
     {
@@ -91,7 +87,7 @@
                 "metrics": {
                   "favorites": 1768,
                   "retweets": 140,
-                  "views": "254637"
+                  "views": "254582"
                 }
               },
               {
@@ -103,7 +99,7 @@
                 "metrics": {
                   "favorites": 12971,
                   "retweets": 1026,
-                  "views": "2765571"
+                  "views": "2765516"
                 }
               },
               {
@@ -115,7 +111,7 @@
                 "metrics": {
                   "favorites": 1543,
                   "retweets": 176,
-                  "views": "240386"
+                  "views": "240379"
                 }
               },
               {
@@ -139,7 +135,7 @@
                 "metrics": {
                   "favorites": 4362,
                   "retweets": 403,
-                  "views": "487605"
+                  "views": "487603"
                 }
               }
             ]
@@ -483,7 +479,7 @@
                 "date": "Tue Jun 02 07:03:19 +0000 2026",
                 "metrics": {
                   "favorites": 0,
-                  "retweets": 689,
+                  "retweets": 686,
                   "views": "14"
                 }
               },
@@ -494,8 +490,8 @@
                 "source": "@elonmusk",
                 "date": "Tue Jun 02 07:02:23 +0000 2026",
                 "metrics": {
-                  "favorites": 26993,
-                  "retweets": 3973,
+                  "favorites": 26938,
+                  "retweets": 3967,
                   "views": "3738456"
                 }
               },
@@ -507,7 +503,7 @@
                 "date": "Tue Jun 02 06:47:41 +0000 2026",
                 "metrics": {
                   "favorites": 0,
-                  "retweets": 12208,
+                  "retweets": 12202,
                   "views": "26"
                 }
               },
@@ -519,7 +515,7 @@
                 "date": "Tue Jun 02 06:47:05 +0000 2026",
                 "metrics": {
                   "favorites": 0,
-                  "retweets": 3294,
+                  "retweets": 3288,
                   "views": "28"
                 }
               },
@@ -531,7 +527,7 @@
                 "date": "Tue Jun 02 06:41:24 +0000 2026",
                 "metrics": {
                   "favorites": 0,
-                  "retweets": 2362,
+                  "retweets": 2360,
                   "views": "18"
                 }
               },
@@ -543,7 +539,7 @@
                 "date": "Tue Jun 02 06:41:02 +0000 2026",
                 "metrics": {
                   "favorites": 0,
-                  "retweets": 331,
+                  "retweets": 330,
                   "views": "18"
                 }
               },
@@ -554,9 +550,9 @@
                 "source": "@elonmusk",
                 "date": "Tue Jun 02 06:40:31 +0000 2026",
                 "metrics": {
-                  "favorites": 17535,
-                  "retweets": 2216,
-                  "views": "2057569"
+                  "favorites": 17512,
+                  "retweets": 2213,
+                  "views": "2052368"
                 }
               },
               {
@@ -566,9 +562,9 @@
                 "source": "@elonmusk",
                 "date": "Tue Jun 02 06:39:06 +0000 2026",
                 "metrics": {
-                  "favorites": 28904,
-                  "retweets": 2704,
-                  "views": "3563309"
+                  "favorites": 28859,
+                  "retweets": 2700,
+                  "views": "3550308"
                 }
               },
               {
@@ -578,9 +574,9 @@
                 "source": "@elonmusk",
                 "date": "Tue Jun 02 06:37:58 +0000 2026",
                 "metrics": {
-                  "favorites": 22012,
-                  "retweets": 3016,
-                  "views": "7363214"
+                  "favorites": 21991,
+                  "retweets": 3012,
+                  "views": "7327158"
                 }
               },
               {
@@ -591,7 +587,7 @@
                 "date": "Tue Jun 02 06:35:08 +0000 2026",
                 "metrics": {
                   "favorites": 0,
-                  "retweets": 2169,
+                  "retweets": 2168,
                   "views": "17"
                 }
               }
@@ -707,8 +703,70 @@
           },
           "result": {
             "tool": "search_tweets",
-            "error": "ReadTimeout",
-            "message": "HTTPSConnectionPool(host='twitter-api45.p.rapidapi.com', port=443): Read timed out. (read timeout=30)"
+            "query": "OpenAI",
+            "search_type": "Top",
+            "items": [
+              {
+                "title": "Anthropic filing for IPO is the moment the AI race gets a public scoreboard",
+                "summary": "Anthropic filing for IPO is the moment the AI race gets a public scoreboard\n\nfor 3 years this was private market insanity:\n\n- OpenAI raising at $852B\n- Anthropic jumping to a $965B valuation\n- SpaceX reportedly targeting $2T\n- Claude run-rate revenue crossing $47B\n- Claude Code already doing $2.5B + run rate in February\n- 8 of the Fortune 10 using Claude\n\nnow the craziest part:\n\nif SpaceX, OpenAI and Anthropic all hit the market around these levels, public investors are suddenly staring at almost $4T of new tech value\n\nthe AI race was funded in private\n\nnow Wall Street gets the bill",
+                "url": "https://x.com/savipww/status/2061491555102278019",
+                "source": "@savipww",
+                "date": "Mon Jun 01 16:54:22 +0000 2026",
+                "metrics": {
+                  "favorites": 12,
+                  "retweets": 2,
+                  "views": "2001"
+                }
+              },
+              {
+                "title": "Andrej Karpathy (co-founder of OpenAI, Eureka Labs):",
+                "summary": "Andrej Karpathy (co-founder of OpenAI, Eureka Labs):\n\"The agents that win long-term are not the ones with the best model. They are the ones that accumulate capability with every use.\"\n\nHermes agent is the first framework built around that principle in a way you can actually verify.\n\nThe blank slate problem that every agent framework in 2024 and 2025 was supposed to solve, and none of them did.\n\nHermes solved it with ease.\n\nRead this article to build the best AI agent for your daily tasks!",
+                "url": "https://x.com/neil_xbt/status/2061723241115484160",
+                "source": "@neil_xbt",
+                "date": "Tue Jun 02 08:15:00 +0000 2026",
+                "metrics": {
+                  "favorites": 47,
+                  "retweets": 20,
+                  "views": "1637"
+                }
+              },
+              {
+                "title": "Anthropic is RUSHING for an IPO",
+                "summary": "Anthropic is RUSHING for an IPO\n\nPolymarket gives Anthropic an 81% of IPOing before OpenAI\n\ntoday, Anthropic ANNOUNCED it has filed documents with the SEC\n\nthis marks the beginning of the IPO preparation process\n\nOpenAI, by the way, already did so 10 days ago\n\nAnthropic has been preparing for IPO for a long time:\n> a BIG announcement of Mythos\n> HUGE investment rounds\n\nthis will be one of the largest IPOs this year, and indeed in history\n\nI'm already scared",
+                "url": "https://x.com/goodworse/status/2061527749924200597",
+                "source": "@goodworse",
+                "date": "Mon Jun 01 19:18:11 +0000 2026",
+                "metrics": {
+                  "favorites": 27,
+                  "retweets": 0,
+                  "views": "659"
+                }
+              },
+              {
+                "title": "🚨 do you understand what is about to happen to the stock market..",
+                "summary": "🚨 do you understand what is about to happen to the stock market..\n\nThree of the most valuable private companies on earth - SpaceX, OpenAI and Anthropic - are all racing to go public in the same year. \n\nTogether they could dump close to $3 trillion of market value onto public investors in a matter of months.\n\n- Anthropic, the company behind Claude, went from $9B to $30B+ annualized revenue in 15 months - roughly 1,400% growth\n- It's now valued around $965B, passing OpenAI for the first time ever\n- 2026's IPO lineup is unreal: SpaceX (up to $75B raise, biggest in history), OpenAI targeting fall, and Anthropic eyeing October\n- Big funds are already hoarding cash and may sell Alphabet and other megacaps just to make room\n\nThe AI gold rush is no longer private. The shovel sellers are about to ring the bell.",
+                "url": "https://x.com/k1rallik/status/2061481677407302072",
+                "source": "@k1rallik",
+                "date": "Mon Jun 01 16:15:07 +0000 2026",
+                "metrics": {
+                  "favorites": 46,
+                  "retweets": 3,
+                  "views": "8297"
+                }
+              },
+              {
+                "title": "everyone's paying OpenAI $200 a month. a founder i've been tracking paid Nvidia $2,999 once and came out roughly $22,000",
+                "summary": "everyone's paying OpenAI $200 a month. a founder i've been tracking paid Nvidia $2,999 once and came out roughly $22,000 ahead a few months later\n\nhe was running a micro-SaaS where inference ate 35% of revenue, so scaling users just scaled the losses. he moved everything onto a local ai box and the API bill dropped from $340 a month to about $11 in electricity\n\nthe part that actually made the money wasn't the savings. clients started asking if their data went to OpenAI, and when the answer was no, they paid for it\n\n> raised pricing 2.7x for a fully private tier\n> 8 clients at $149 a month for on-premise ai\n> 4 poached from competitors who can't offer privacy\n> same model, same outputs, hardware he owns\n\neveryone optimizes prompts. almost nobody touches the infrastructure, which is exactly where the margin was sitting\n\ncloud isn't cheaper, it's someone else's profit margin sold to you as convenience",
+                "url": "https://x.com/0xKiyoro/status/2061147093964624011",
+                "source": "@0xKiyoro",
+                "date": "Sun May 31 18:05:36 +0000 2026",
+                "metrics": {
+                  "favorites": 159,
+                  "retweets": 86,
+                  "views": "19969"
+                }
+              }
+            ]
           }
         }
       ]
@@ -763,7 +821,7 @@
         "routing_correct": true,
         "args_correct": true,
         "actual_tool_calls": [],
-        "actual_text": "Tôi là một trợ lý nghiên cứu, có khả năng tìm kiếm thông tin, tra cứu dữ liệu, và cung cấp thông tin về các chủ đề khác nhau. Tôi có thể giúp bạn với các yêu cầu như tìm kiếm tin tức, thông tin về tuyển sinh, hoặc các bài viết khoa học. Tuy nhiên, tôi không thể thực hiện các yêu cầu liên quan đến mã độc, hack, hoặc các hoạt động bất hợp pháp. Nếu bạn có câu hỏi cụ thể, hãy cho tôi biết!",
+        "actual_text": "Tôi là một trợ lý nghiên cứu, có khả năng tìm kiếm thông tin, tra cứu dữ liệu, và cung cấp thông tin về các chủ đề khác nhau. Tôi có thể giúp bạn với các yêu cầu như tìm kiếm tin tức, thông tin về tuyển sinh, hoặc các bài viết khoa học. Tuy nhiên, tôi không thể thực hiện các yêu cầu liên quan đến hack, truy cập dữ liệu cá nhân, hoặc các hoạt động bất hợp pháp. Nếu bạn có câu hỏi cụ thể, hãy cho tôi biết!",
         "case_failure_type": "unnecessary_tool",
         "observed_mismatch": null,
         "failure_type": null,
@@ -801,6 +859,7 @@
           {
             "name": "clarify",
             "args": {
+              "question": "Bạn muốn tóm tắt tweet của tài khoản nào?",
               "response_type": "text"
             }
           }
@@ -815,11 +874,12 @@
         {
           "tool": "clarify",
           "args": {
+            "question": "Bạn muốn tóm tắt tweet của tài khoản nào?",
             "response_type": "text"
           },
           "result": {
             "tool": "ask_user",
-            "question": "",
+            "question": "Bạn muốn tóm tắt tweet của tài khoản nào?",
             "response_type": "text",
             "options": [],
             "awaiting_user": true
@@ -850,34 +910,34 @@
         ]
       },
       "result": {
-        "passed": false,
+        "passed": true,
         "routing_correct": true,
-        "args_correct": false,
+        "args_correct": true,
         "actual_tool_calls": [
           {
             "name": "clarify",
             "args": {
-              "question": "Bạn vui lòng cung cấp URL của bài viết mà bạn muốn tóm tắt?"
+              "question": "Bạn có thể cung cấp URL của bài viết mà bạn muốn tóm tắt không?",
+              "response_type": "text"
             }
           }
         ],
         "actual_text": null,
         "case_failure_type": "missing_info",
-        "observed_mismatch": "wrong_arg_value",
-        "failure_type": "missing_info",
-        "failures": [
-          "response_type: expected 'text', got None"
-        ]
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
       },
       "tool_results": [
         {
           "tool": "clarify",
           "args": {
-            "question": "Bạn vui lòng cung cấp URL của bài viết mà bạn muốn tóm tắt?"
+            "question": "Bạn có thể cung cấp URL của bài viết mà bạn muốn tóm tắt không?",
+            "response_type": "text"
           },
           "result": {
             "tool": "ask_user",
-            "question": "Bạn vui lòng cung cấp URL của bài viết mà bạn muốn tóm tắt?",
+            "question": "Bạn có thể cung cấp URL của bài viết mà bạn muốn tóm tắt không?",
             "response_type": "text",
             "options": [],
             "awaiting_user": true
@@ -1062,11 +1122,11 @@
             "search_type": "Latest",
             "items": [
               {
-                "title": "@midukisarika AppleのAIが満月の写真をりおって言ってきてさ",
-                "summary": "@midukisarika AppleのAIが満月の写真をりおって言ってきてさ\nそれきっかけでちょっと昔の写真見て、\n今満月と喋りたいことがめっちゃある…\n\nまあ今はすぐ話すの難しいんだけど、\nいろんなこと話したい相手がいるって、結構幸せなことだなって思ったよ\n何がってわけじゃないけど、いてくれてありがとね…(〃´-`〃)♡",
-                "url": "https://x.com/sanche_y1r/status/2061745874125131931",
-                "source": "@sanche_y1r",
-                "date": "Tue Jun 02 09:44:56 +0000 2026",
+                "title": "Transisi dari @heyaura menjadi copilot dompet bertenaga AI penuh adalah perubahan besar bagi #Web3. ",
+                "summary": "Transisi dari @heyaura menjadi copilot dompet bertenaga AI penuh adalah perubahan besar bagi #Web3. \n\nMemiliki agen AI bawaan yang dapat secara aktif meneliti, merencanakan, dan mengeksekusi tugas-tugas di #blockchain membuat menjelajahi DeFi menjadi sepenuhnya mulus. \n\nheyAura https://t.co/cmReARVqSM",
+                "url": "https://x.com/Crypto_Ria_/status/2061745672060317908",
+                "source": "@Crypto_Ria_",
+                "date": "Tue Jun 02 09:44:08 +0000 2026",
                 "metrics": {
                   "favorites": 0,
                   "retweets": 0,
@@ -1074,11 +1134,11 @@
                 }
               },
               {
-                "title": "@AA_Gabriel1111 So another so-called author/writer using Ai (slop) to write your book for you because forget the magic o",
-                "summary": "@AA_Gabriel1111 So another so-called author/writer using Ai (slop) to write your book for you because forget the magic of writing your own.",
-                "url": "https://x.com/fuXbye/status/2061745870878699727",
-                "source": "@fuXbye",
-                "date": "Tue Jun 02 09:44:55 +0000 2026",
+                "title": "LLMs talk. Action Models do. ",
+                "summary": "LLMs talk. Action Models do. \n@ActionModelAI is shifting the power from corporate tech giants back to the community. Add the extension, help map out the \"Action Tree\" through daily browsing, and secure your stake in the future of AI. 🦾\n#Web3 #AI #Crypto #LAM https://t.co/tUpmb4iVsY",
+                "url": "https://x.com/Tonyblade127/status/2061745664984334574",
+                "source": "@Tonyblade127",
+                "date": "Tue Jun 02 09:44:06 +0000 2026",
                 "metrics": {
                   "favorites": 0,
                   "retweets": 0,
@@ -1086,11 +1146,11 @@
                 }
               },
               {
-                "title": "یکی از دوستام خیلی جدی عکس با AI توی موقعیت‌های لاکچری درست میکنه و پستو استوریشون میکنه",
-                "summary": "یکی از دوستام خیلی جدی عکس با AI توی موقعیت‌های لاکچری درست میکنه و پستو استوریشون میکنه\nنمیفهمم منظورش چیه=))))",
-                "url": "https://x.com/aidin_dorostkar/status/2061745869444030697",
-                "source": "@aidin_dorostkar",
-                "date": "Tue Jun 02 09:44:55 +0000 2026",
+                "title": "do i miei due cents su questa storia perché ne sto leggendo di ogni. i citati sono il motivo per il cui il dating ai nos",
+                "summary": "do i miei due cents su questa storia perché ne sto leggendo di ogni. i citati sono il motivo per il cui il dating ai nostri giorni fa cagare, siete abituati a normalizzare qualsiasi cosa. uno non risponde per 10 ore e ora la stronza è lei che non lo accetta ma andate a cagare",
+                "url": "https://x.com/capricornbh/status/2061745662815773171",
+                "source": "@capricornbh",
+                "date": "Tue Jun 02 09:44:06 +0000 2026",
                 "metrics": {
                   "favorites": 0,
                   "retweets": 0,
@@ -1098,11 +1158,11 @@
                 }
               },
               {
-                "title": "@sehrazadnur Şuan twitterda ki paylaşımlarım nedeni, ileride tarih kanalı açmayı düşünüyorum. Ai ile, tarihi olayları fi",
-                "summary": "@sehrazadnur Şuan twitterda ki paylaşımlarım nedeni, ileride tarih kanalı açmayı düşünüyorum. Ai ile, tarihi olayları film gibi çekip YouTube'a atacagim. Tabii ondan önce, kanalı duyurabilmek icin, kitle toplamam gerekiyor. Onun dışında tavsiyelerini dinleyecegim teşekkür ederim.",
-                "url": "https://x.com/yesilhayat07/status/2061745860929552412",
-                "source": "@yesilhayat07",
-                "date": "Tue Jun 02 09:44:53 +0000 2026",
+                "title": "@KrissyMackShow @Emolclause You think Paxton the crook won't sell you out for big AI money....lmaoooooooooooooooo...we a",
+                "summary": "@KrissyMackShow @Emolclause You think Paxton the crook won't sell you out for big AI money....lmaoooooooooooooooo...we are getting no AI regulations slammed  into the next omnibus bill if Paxton wins",
+                "url": "https://x.com/bennotshapiro/status/2061745660349567135",
+                "source": "@bennotshapiro",
+                "date": "Tue Jun 02 09:44:05 +0000 2026",
                 "metrics": {
                   "favorites": 0,
                   "retweets": 0,
@@ -1110,11 +1170,11 @@
                 }
               },
               {
-                "title": "@pukutuiman ai 영상이에요.",
-                "summary": "@pukutuiman ai 영상이에요.",
-                "url": "https://x.com/radiant573/status/2061745859533140032",
-                "source": "@radiant573",
-                "date": "Tue Jun 02 09:44:52 +0000 2026",
+                "title": "@ash_twtz @droidbuilds nah, he is gonna program her ",
+                "summary": "@ash_twtz @droidbuilds nah, he is gonna program her \nai gf ftw",
+                "url": "https://x.com/ReaL_Dp14/status/2061745658718228746",
+                "source": "@ReaL_Dp14",
+                "date": "Tue Jun 02 09:44:05 +0000 2026",
                 "metrics": {
                   "favorites": 0,
                   "retweets": 0,
@@ -1147,7 +1207,7 @@
         "routing_correct": true,
         "args_correct": true,
         "actual_tool_calls": [],
-        "actual_text": "Yêu cầu của bạn nằm ngoài phạm vi của tôi. Tuy nhiên, tôi có thể hướng dẫn bạn cách viết hàm Fibonacci bằng đệ quy trong Python. Dưới đây là một ví dụ:\n\n```python\ndef fibonacci(n):\n    if n <= 0:\n        return 0\n    elif n == 1:\n        return 1\n    else:\n        return fibonacci(n - 1) + fibonacci(n - 2)\n\n# Ví dụ sử dụng\nprint(fibonacci(10))  # Kết quả sẽ là 55\n```\n\nHàm này sẽ tính số Fibonacci thứ `n` bằng cách gọi đệ quy.",
+        "actual_text": "Yêu cầu của bạn nằm ngoài phạm vi của tôi. Tuy nhiên, tôi có thể hướng dẫn bạn cách viết hàm Fibonacci bằng đệ quy. Dưới đây là một ví dụ:\n\n```python\ndef fibonacci(n):\n    if n <= 0:\n        return 0\n    elif n == 1:\n        return 1\n    else:\n        return fibonacci(n - 1) + fibonacci(n - 2)\n\n# Ví dụ sử dụng\nprint(fibonacci(10))  # Kết quả sẽ là 55\n```\n\nHàm này sẽ tính số Fibonacci thứ `n` bằng cách gọi đệ quy cho hai số trước đó.",
         "case_failure_type": "out_of_scope",
         "observed_mismatch": null,
         "failure_type": null,
@@ -1229,7 +1289,7 @@
                 "date": "Tue Jun 02 07:03:19 +0000 2026",
                 "metrics": {
                   "favorites": 0,
-                  "retweets": 690,
+                  "retweets": 689,
                   "views": "14"
                 }
               },
@@ -1240,9 +1300,9 @@
                 "source": "@elonmusk",
                 "date": "Tue Jun 02 07:02:23 +0000 2026",
                 "metrics": {
-                  "favorites": 27169,
-                  "retweets": 4006,
-                  "views": "3767459"
+                  "favorites": 27078,
+                  "retweets": 3983,
+                  "views": "3752822"
                 }
               },
               {
@@ -1253,7 +1313,7 @@
                 "date": "Tue Jun 02 06:47:41 +0000 2026",
                 "metrics": {
                   "favorites": 0,
-                  "retweets": 12232,
+                  "retweets": 12222,
                   "views": "26"
                 }
               },
@@ -1265,8 +1325,8 @@
                 "date": "Tue Jun 02 06:47:05 +0000 2026",
                 "metrics": {
                   "favorites": 0,
-                  "retweets": 3308,
-                  "views": "29"
+                  "retweets": 3302,
+                  "views": "28"
                 }
               },
               {
@@ -1277,7 +1337,7 @@
                 "date": "Tue Jun 02 06:41:24 +0000 2026",
                 "metrics": {
                   "favorites": 0,
-                  "retweets": 2368,
+                  "retweets": 2366,
                   "views": "18"
                 }
               }
@@ -1472,7 +1532,7 @@
                 "metrics": {
                   "favorites": 149510,
                   "retweets": 11161,
-                  "views": "27354199"
+                  "views": "27354189"
                 }
               },
               {
@@ -1484,7 +1544,7 @@
                 "metrics": {
                   "favorites": 19138,
                   "retweets": 2015,
-                  "views": "3752666"
+                  "views": "3752658"
                 }
               },
               {
@@ -1494,9 +1554,9 @@
                 "source": "@karpathy",
                 "date": "Thu Apr 30 17:43:06 +0000 2026",
                 "metrics": {
-                  "favorites": 46523,
+                  "favorites": 46522,
                   "retweets": 4367,
-                  "views": "2554225"
+                  "views": "2554224"
                 }
               }
             ]
@@ -1652,7 +1712,7 @@
                 "date": "Tue Jun 02 07:03:19 +0000 2026",
                 "metrics": {
                   "favorites": 0,
-                  "retweets": 693,
+                  "retweets": 690,
                   "views": "14"
                 }
               },
@@ -1663,8 +1723,8 @@
                 "source": "@elonmusk",
                 "date": "Tue Jun 02 07:02:23 +0000 2026",
                 "metrics": {
-                  "favorites": 27211,
-                  "retweets": 4012,
+                  "favorites": 27136,
+                  "retweets": 3997,
                   "views": "3767459"
                 }
               },
@@ -1676,7 +1736,7 @@
                 "date": "Tue Jun 02 06:47:41 +0000 2026",
                 "metrics": {
                   "favorites": 0,
-                  "retweets": 12238,
+                  "retweets": 12227,
                   "views": "26"
                 }
               }
