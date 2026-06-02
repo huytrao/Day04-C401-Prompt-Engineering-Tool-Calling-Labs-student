@@ -13,9 +13,21 @@ tools:
     parameters:
       type: object
       properties:
-        question: {type: string, default: "", description: "Câu hỏi"}
-        response_type: {type: string, enum: [text, yes_no, choice], default: "text", description: "Kiểu trả lời"}
-        options: {type: array, default: [], items: {type: string}, description: "Các lựa chọn"}
+        question: { type: string, default: "", description: "Câu hỏi" }
+        response_type:
+          {
+            type: string,
+            enum: [text, yes_no, choice],
+            default: "text",
+            description: "Kiểu trả lời",
+          }
+        options:
+          {
+            type: array,
+            default: [],
+            items: { type: string },
+            description: "Các lựa chọn",
+          }
       required: [question]
 
   - name: timeline
@@ -23,8 +35,8 @@ tools:
     parameters:
       type: object
       properties:
-        screenname: {type: string, default: "", description: "Tên tài khoản"}
-        limit: {type: integer, default: 5, description: "Số lượng"}
+        screenname: { type: string, default: "", description: "Tên tài khoản" }
+        limit: { type: integer, default: 5, description: "Số lượng" }
       required: [screenname]
 
   - name: social_search
@@ -32,9 +44,15 @@ tools:
     parameters:
       type: object
       properties:
-        query: {type: string, default: "", description: "Từ khóa"}
-        search_type: {type: string, enum: [Latest, Top], default: "Latest", description: "Cách sắp xếp"}
-        limit: {type: integer, default: 5, description: "Số lượng"}
+        query: { type: string, default: "", description: "Từ khóa" }
+        search_type:
+          {
+            type: string,
+            enum: [Latest, Top],
+            default: "Latest",
+            description: "Cách sắp xếp",
+          }
+        limit: { type: integer, default: 5, description: "Số lượng" }
       required: [query]
 
   - name: lookup
@@ -42,10 +60,22 @@ tools:
     parameters:
       type: object
       properties:
-        query: {type: string, default: "", description: "Truy vấn"}
-        topic: {type: string, enum: [general, news], default: "general", description: "Phân loại"}
-        timeframe: {type: string, enum: [day, week, month, year], default: "week", description: "Khoảng thời gian"}
-        max_results: {type: integer, default: 5, description: "Số kết quả"}
+        query: { type: string, default: "", description: "Truy vấn" }
+        topic:
+          {
+            type: string,
+            enum: [general, news],
+            default: "general",
+            description: "Phân loại",
+          }
+        timeframe:
+          {
+            type: string,
+            enum: [day, week, month, year],
+            default: "week",
+            description: "Khoảng thời gian",
+          }
+        max_results: { type: integer, default: 5, description: "Số kết quả" }
       required: [query]
 
   - name: fetch
@@ -53,7 +83,7 @@ tools:
     parameters:
       type: object
       properties:
-        url: {type: string, default: "", description: "Địa chỉ"}
+        url: { type: string, default: "", description: "Địa chỉ" }
       required: [url]
 
   - name: format
@@ -68,13 +98,19 @@ tools:
           items:
             type: object
             properties:
-              title: {type: string}
-              url: {type: string}
-              source: {type: string}
-              summary: {type: string}
-              section: {type: string}
-        template: {type: string, enum: [brief, sections, bullets, thread, daily_ai_vn], default: "sections", description: "Khuôn"}
-        headline: {type: string, default: "", description: "Tiêu đề"}
+              title: { type: string }
+              url: { type: string }
+              source: { type: string }
+              summary: { type: string }
+              section: { type: string }
+        template:
+          {
+            type: string,
+            enum: [brief, sections, bullets, thread, daily_ai_vn],
+            default: "sections",
+            description: "Khuôn",
+          }
+        headline: { type: string, default: "", description: "Tiêu đề" }
       required: [items, template]
 
   # ---------------- Bonus tools ----------------
@@ -83,8 +119,8 @@ tools:
     parameters:
       type: object
       properties:
-        text: {type: string, default: "", description: "Nội dung"}
-        confirmed: {type: boolean, default: false, description: "Cờ xác nhận"}
+        text: { type: string, default: "", description: "Nội dung" }
+        confirmed: { type: boolean, default: false, description: "Cờ xác nhận" }
       required: [text]
 
   - name: policy
@@ -92,9 +128,23 @@ tools:
     parameters:
       type: object
       properties:
-        query: {type: string, default: "", description: "Truy vấn"}
-        policy_area: {type: string, enum: [all, ai_research, source_citation, data_privacy, external_publishing, tool_usage], default: "all", description: "Nhóm"}
-        top_k: {type: integer, default: 3, description: "Số mục"}
+        query: { type: string, default: "", description: "Truy vấn" }
+        policy_area:
+          {
+            type: string,
+            enum:
+              [
+                all,
+                ai_research,
+                source_citation,
+                data_privacy,
+                external_publishing,
+                tool_usage,
+              ],
+            default: "all",
+            description: "Nhóm",
+          }
+        top_k: { type: integer, default: 3, description: "Số mục" }
       required: [query]
 
   - name: papers
@@ -102,9 +152,15 @@ tools:
     parameters:
       type: object
       properties:
-        query: {type: string, default: "", description: "Từ khóa"}
-        max_results: {type: integer, default: 5, description: "Số lượng"}
-        sort_by: {type: string, enum: [relevance, lastUpdatedDate, submittedDate], default: "relevance", description: "Sắp xếp"}
+        query: { type: string, default: "", description: "Từ khóa" }
+        max_results: { type: integer, default: 5, description: "Số lượng" }
+        sort_by:
+          {
+            type: string,
+            enum: [relevance, lastUpdatedDate, submittedDate],
+            default: "relevance",
+            description: "Sắp xếp",
+          }
       required: [query]
 
   - name: paper_text
@@ -112,7 +168,24 @@ tools:
     parameters:
       type: object
       properties:
-        arxiv_url: {type: string, default: "", description: "ID hoặc địa chỉ"}
-        max_pages: {type: integer, default: 5, description: "Số trang"}
-        max_chars: {type: integer, default: 8000, description: "Số ký tự"}
+        arxiv_url: { type: string, default: "", description: "ID hoặc địa chỉ" }
+        max_pages: { type: integer, default: 5, description: "Số trang" }
+        max_chars: { type: integer, default: 8000, description: "Số ký tự" }
       required: [arxiv_url]
+
+  - name: source_credibility
+    description: >
+      Estimate credibility of a source URL based on its domain and source category.
+      Use this after fetch or lookup when the user asks for source reliability,
+      or when the agent needs to decide whether a URL is strong enough evidence.
+      This tool does not verify factual correctness.
+    parameters:
+      type: object
+      properties:
+        url:
+          type: string
+          description: URL to evaluate.
+        claim:
+          type: string
+          description: Optional claim associated with the URL.
+      required: [url]

@@ -1,5 +1,5 @@
 from __future__ import annotations
-
+from tools.source_credibility.tool import source_credibility
 from pathlib import Path
 from typing import Any
 
@@ -35,6 +35,7 @@ TOOL_FUNCTIONS = {
     "policy": search_company_policy,
     "papers": arxiv_search,
     "paper_text": get_arxiv_paper_text,
+    "source_credibility": source_credibility,
 }
 
 
