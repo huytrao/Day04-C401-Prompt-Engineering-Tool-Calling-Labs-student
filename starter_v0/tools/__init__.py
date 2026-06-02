@@ -18,6 +18,7 @@ from .social_search.tool import search_tweets
 from .send.tool import send_telegram
 from .lookup.tool import web_search
 from .wordcount.tool import wordcount
+from .admissions_lookup.tool import admissions_lookup
 
 
 # NOTE (starter_v0): tool names here are intentionally vague. These keys are the
@@ -38,6 +39,7 @@ TOOL_FUNCTIONS = {
     "paper_text": get_arxiv_paper_text,
     "source_credibility": source_credibility,
     "wordcount": wordcount,
+    "admissions_lookup": admissions_lookup,
 }
 
 

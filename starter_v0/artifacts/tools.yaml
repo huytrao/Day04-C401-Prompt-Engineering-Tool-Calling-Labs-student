@@ -189,3 +189,36 @@ tools:
           type: string
           description: Optional claim associated with the URL.
       required: [url]
+
+  - name: admissions_lookup
+    description: >
+      Search for university admissions information such as requirements,
+      application deadlines, tuition, scholarships, programs, and official
+      admissions links. Prefer this tool for tuyển sinh/admissions questions.
+    parameters:
+      type: object
+      properties:
+        query:
+          type: string
+          description: Admissions question or search topic.
+        institution:
+          type: string
+          default: ""
+          description: University, college, or school name if provided.
+        program:
+          type: string
+          default: ""
+          description: Program, major, degree, or school if provided.
+        year:
+          type: string
+          default: ""
+          description: Admission cycle or year if provided.
+        country:
+          type: string
+          default: ""
+          description: Country or region if provided.
+        max_results:
+          type: integer
+          default: 5
+          description: Number of source results.
+      required: [query]

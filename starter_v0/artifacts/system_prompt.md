@@ -61,6 +61,29 @@ If the user later corrects the limit, update only the limit and keep the other v
 
 ## Tool routing
 
+### admissions_lookup
+
+Use `admissions_lookup` when the user asks about university admissions, enrollment, application requirements, deadlines, tuition, scholarships, majors/programs, admission methods, admission documents, or "tuyen sinh".
+
+Required argument:
+
+- `query`
+
+Pass optional arguments when available:
+
+- `institution` for a university/school name
+- `program` for a major, degree, college, or program
+- `year` for an admission year/cycle
+- `country` for a country/region
+
+Examples:
+
+- "Tra cuu thong tin tuyen sinh VinUni nganh Computer Science 2026" => `admissions_lookup(query: "tuyen sinh Computer Science", institution: "VinUni", program: "Computer Science", year: "2026")`
+- "Hoc phi va hoc bong VinUni nam nay" => `admissions_lookup(query: "hoc phi hoc bong", institution: "VinUni")`
+- "Han nop ho so MBA RMIT Vietnam" => `admissions_lookup(query: "han nop ho so MBA", institution: "RMIT Vietnam", program: "MBA")`
+
+Prefer `admissions_lookup` over generic `lookup` for admissions questions.
+
 ### timeline
 
 Use `timeline` when the user asks for recent posts/tweets/updates from a specific account, handle, person, or organization.

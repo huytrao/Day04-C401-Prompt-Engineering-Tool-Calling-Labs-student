@@ -191,6 +191,112 @@ def render_item_card(item: dict[str, Any], index: int) -> None:
             st.link_button("Open source", str(url))
 
 
+def render_admissions_result(result: dict[str, Any], args: dict[str, Any]) -> None:
+    institution = result.get("institution") or args.get("institution") or "Admissions"
+    program = result.get("program") or args.get("program")
+    year = result.get("year") or args.get("year")
+    country = result.get("country") or args.get("country")
+    items = result.get("items") or []
+
+    st.markdown(
+        f"""
+        <div class='admission-hero'>
+          <div>
+            <span>Admissions brief</span>
+            <h3>{html.escape(short_text(institution, 90))}</h3>
+          </div>
+          <strong>{len(items)} sources</strong>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    facts = []
+    if program:
+        facts.append(render_badge("Program", program))
+    if year:
+        facts.append(render_badge("Cycle", year))
+    if country:
+        facts.append(render_badge("Region", country))
+    if result.get("query"):
+        facts.append(render_badge("Query", result.get("query")))
+    if facts:
+        st.markdown(f"<div class='tool-badge-row'>{''.join(facts)}</div>", unsafe_allow_html=True)
+
+    highlights = result.get("highlights") or []
+    deadlines = result.get("deadlines") or []
+    tuition = result.get("tuition") or []
+    scholarships = result.get("scholarships") or []
+
+    summary_cols = st.columns(3)
+    summary_cols[0].metric("Deadlines found", len(deadlines))
+    summary_cols[1].metric("Tuition hints", len(tuition))
+    summary_cols[2].metric("Scholarship hints", len(scholarships))
+
+    if highlights:
+        with st.container(border=True):
+            st.markdown("**Key notes**")
+            for note in highlights[:4]:
+                st.write(f"- {note}")
+
+    detail_cols = st.columns(3)
+    with detail_cols[0]:
+        with st.container(border=True):
+            st.markdown("**Deadlines**")
+            if deadlines:
+                for item in deadlines:
+                    st.write(short_text(item, 240))
+            else:
+                st.caption("No deadline snippet found yet.")
+    with detail_cols[1]:
+        with st.container(border=True):
+            st.markdown("**Tuition and fees**")
+            if tuition:
+                for item in tuition:
+                    st.write(short_text(item, 240))
+            else:
+                st.caption("No tuition snippet found yet.")
+    with detail_cols[2]:
+        with st.container(border=True):
+            st.markdown("**Scholarships**")
+            if scholarships:
+                for item in scholarships:
+                    st.write(short_text(item, 240))
+            else:
+                st.caption("No scholarship snippet found yet.")
+
+    st.markdown("**Sources to verify**")
+    for item_index, item in enumerate(items[:6]):
+        if not isinstance(item, dict):
+            continue
+        title = item.get("title") or item.get("url") or f"Source {item_index + 1}"
+        url = item.get("url")
+        source = item.get("source")
+        summary = item.get("summary")
+        official_score = item.get("official_score", 0)
+        badges = [
+            render_badge("Source", source or "unknown"),
+            render_badge("Official signal", official_score),
+        ]
+        with st.container(border=True):
+            st.markdown(f"**{short_text(title, 180)}**")
+            st.markdown(f"<div class='tool-badge-row'>{''.join(badges)}</div>", unsafe_allow_html=True)
+            if summary:
+                st.write(short_text(summary, 650))
+            hint_cols = st.columns(3)
+            if item.get("deadline_hint"):
+                hint_cols[0].caption("Deadline")
+                hint_cols[0].write(short_text(item["deadline_hint"], 180))
+            if item.get("tuition_hint"):
+                hint_cols[1].caption("Tuition")
+                hint_cols[1].write(short_text(item["tuition_hint"], 180))
+            if item.get("scholarship_hint"):
+                hint_cols[2].caption("Scholarship")
+                hint_cols[2].write(short_text(item["scholarship_hint"], 180))
+            if url:
+                st.link_button("Open admissions source", str(url))
+
+
 def render_tool_calls(tool_calls: list[dict[str, Any]]) -> None:
     if not tool_calls:
         st.info("No tool calls yet.")
@@ -222,39 +328,43 @@ def render_tool_results(tool_results: list[dict[str, Any]]) -> None:
             st.markdown(f"**{name} result {index}**")
             render_args(args)
 
-            if error:
-                message = result.get("message") or error
-                st.error(f"{error}: {message}")
-                continue
+        if error:
+            message = result.get("message") or error
+            st.error(f"{error}: {message}")
+            continue
 
-            if isinstance(result, dict):
-                details = []
-                for key in ("query", "screenname", "topic", "timeframe", "total_results", "url"):
-                    if result.get(key) not in (None, "", []):
-                        details.append(render_badge(key, result.get(key)))
-                if details:
-                    st.markdown(f"<div class='tool-badge-row'>{''.join(details)}</div>", unsafe_allow_html=True)
+        if isinstance(result, dict) and result.get("tool") == "admissions_lookup":
+            render_admissions_result(result, args)
+            continue
 
-            if isinstance(items, list) and items:
-                for item_index, item in enumerate(items[:5]):
-                    if isinstance(item, dict):
-                        render_item_card(item, item_index)
-                    else:
-                        st.write(short_text(item, 700))
-                if len(items) > 5:
-                    st.caption(f"{len(items) - 5} more results hidden.")
-            elif isinstance(result, dict):
-                visible = {
-                    key: value
-                    for key, value in result.items()
-                    if key not in {"items"} and value not in (None, "", [])
-                }
-                if visible:
-                    st.write(visible)
+        if isinstance(result, dict):
+            details = []
+            for key in ("query", "screenname", "topic", "timeframe", "total_results", "url"):
+                if result.get(key) not in (None, "", []):
+                    details.append(render_badge(key, result.get(key)))
+            if details:
+                st.markdown(f"<div class='tool-badge-row'>{''.join(details)}</div>", unsafe_allow_html=True)
+
+        if isinstance(items, list) and items:
+            for item_index, item in enumerate(items[:5]):
+                if isinstance(item, dict):
+                    render_item_card(item, item_index)
                 else:
-                    st.caption("Tool returned an empty result.")
+                    st.write(short_text(item, 700))
+            if len(items) > 5:
+                st.caption(f"{len(items) - 5} more results hidden.")
+        elif isinstance(result, dict):
+            visible = {
+                key: value
+                for key, value in result.items()
+                if key not in {"items"} and value not in (None, "", [])
+            }
+            if visible:
+                st.write(visible)
             else:
-                st.write(short_text(result, 1000))
+                st.caption("Tool returned an empty result.")
+        else:
+            st.write(short_text(result, 1000))
 
 
 st.set_page_config(page_title="Research Agent Pipeline", page_icon="RA", layout="wide")
@@ -304,6 +414,36 @@ st.markdown(
         color: rgba(250, 250, 250, 0.92);
         font-size: 0.84rem;
         overflow-wrap: anywhere;
+      }
+      .admission-hero {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        border: 1px solid rgba(66, 153, 225, 0.28);
+        border-radius: 0.5rem;
+        background:
+          linear-gradient(135deg, rgba(66, 153, 225, 0.16), rgba(47, 133, 90, 0.12)),
+          rgba(255, 255, 255, 0.035);
+        padding: 1rem 1.1rem;
+        margin: 0.35rem 0 0.85rem;
+      }
+      .admission-hero span {
+        color: rgba(250, 250, 250, 0.68);
+        font-size: 0.82rem;
+        text-transform: uppercase;
+        letter-spacing: 0;
+      }
+      .admission-hero h3 {
+        margin: 0.1rem 0 0;
+        font-size: 1.25rem;
+      }
+      .admission-hero strong {
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.09);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        padding: 0.32rem 0.7rem;
+        white-space: nowrap;
       }
     </style>
     """,
