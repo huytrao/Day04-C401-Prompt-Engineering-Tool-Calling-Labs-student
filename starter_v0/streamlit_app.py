@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import html
 import json
 import subprocess
 import sys
@@ -149,7 +150,165 @@ def save_transcript(messages: list[dict[str, str]], tool_logs: list[dict[str, An
     return path
 
 
+def short_text(value: Any, limit: int = 420) -> str:
+    text = "" if value is None else str(value).strip()
+    if len(text) <= limit:
+        return text
+    return text[: limit - 1].rstrip() + "..."
+
+
+def render_badge(label: str, value: Any) -> str:
+    return (
+        "<span class='tool-badge'>"
+        f"<span>{html.escape(label)}</span>"
+        f"<strong>{html.escape(short_text(value, 80))}</strong>"
+        "</span>"
+    )
+
+
+def render_args(args: dict[str, Any] | None) -> None:
+    if not args:
+        st.caption("No arguments")
+        return
+    badges = "".join(render_badge(key, value) for key, value in args.items())
+    st.markdown(f"<div class='tool-badge-row'>{badges}</div>", unsafe_allow_html=True)
+
+
+def render_item_card(item: dict[str, Any], index: int) -> None:
+    title = item.get("title") or item.get("summary") or item.get("url") or f"Item {index + 1}"
+    source_bits = [item.get("source"), item.get("date")]
+    source = " | ".join(str(bit) for bit in source_bits if bit)
+    summary = item.get("summary") or item.get("text") or item.get("content") or ""
+    url = item.get("url")
+
+    with st.container(border=True):
+        st.markdown(f"**{html.escape(short_text(title, 180))}**")
+        if source:
+            st.caption(source)
+        if summary and summary != title:
+            st.write(short_text(summary, 700))
+        if url:
+            st.link_button("Open source", str(url))
+
+
+def render_tool_calls(tool_calls: list[dict[str, Any]]) -> None:
+    if not tool_calls:
+        st.info("No tool calls yet.")
+        return
+
+    for index, call in enumerate(tool_calls, start=1):
+        name = call.get("name", "tool")
+        with st.container(border=True):
+            st.markdown(
+                f"<div class='tool-card-title'><span>Tool call {index}</span><strong>{html.escape(name)}</strong></div>",
+                unsafe_allow_html=True,
+            )
+            render_args(call.get("args") or {})
+
+
+def render_tool_results(tool_results: list[dict[str, Any]]) -> None:
+    if not tool_results:
+        st.info("No tool results yet.")
+        return
+
+    for index, entry in enumerate(tool_results, start=1):
+        name = entry.get("tool", "tool")
+        args = entry.get("args") or {}
+        result = entry.get("result") or {}
+        error = result.get("error") or entry.get("error")
+        items = result.get("items") if isinstance(result, dict) else None
+
+        with st.chat_message("assistant"):
+            st.markdown(f"**{name} result {index}**")
+            render_args(args)
+
+            if error:
+                message = result.get("message") or error
+                st.error(f"{error}: {message}")
+                continue
+
+            if isinstance(result, dict):
+                details = []
+                for key in ("query", "screenname", "topic", "timeframe", "total_results", "url"):
+                    if result.get(key) not in (None, "", []):
+                        details.append(render_badge(key, result.get(key)))
+                if details:
+                    st.markdown(f"<div class='tool-badge-row'>{''.join(details)}</div>", unsafe_allow_html=True)
+
+            if isinstance(items, list) and items:
+                for item_index, item in enumerate(items[:5]):
+                    if isinstance(item, dict):
+                        render_item_card(item, item_index)
+                    else:
+                        st.write(short_text(item, 700))
+                if len(items) > 5:
+                    st.caption(f"{len(items) - 5} more results hidden.")
+            elif isinstance(result, dict):
+                visible = {
+                    key: value
+                    for key, value in result.items()
+                    if key not in {"items"} and value not in (None, "", [])
+                }
+                if visible:
+                    st.write(visible)
+                else:
+                    st.caption("Tool returned an empty result.")
+            else:
+                st.write(short_text(result, 1000))
+
+
 st.set_page_config(page_title="Research Agent Pipeline", page_icon="RA", layout="wide")
+
+st.markdown(
+    """
+    <style>
+      .tool-card-title {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        margin-bottom: 0.65rem;
+      }
+      .tool-card-title span {
+        color: rgba(250, 250, 250, 0.62);
+        font-size: 0.86rem;
+      }
+      .tool-card-title strong {
+        background: rgba(61, 148, 246, 0.16);
+        border: 1px solid rgba(61, 148, 246, 0.28);
+        border-radius: 999px;
+        color: #9fcbff;
+        padding: 0.2rem 0.6rem;
+      }
+      .tool-badge-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+        margin: 0.25rem 0 0.75rem;
+      }
+      .tool-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.045);
+        padding: 0.24rem 0.58rem;
+        max-width: 100%;
+      }
+      .tool-badge span {
+        color: rgba(250, 250, 250, 0.58);
+        font-size: 0.8rem;
+      }
+      .tool-badge strong {
+        color: rgba(250, 250, 250, 0.92);
+        font-size: 0.84rem;
+        overflow-wrap: anywhere;
+      }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
 
 st.title("Research Agent Pipeline")
 st.caption("Run baseline evals, inspect failures, and test tool routing from one Streamlit UI.")
@@ -318,7 +477,7 @@ with tab_chat:
                     st.markdown(assistant_text)
                     if tool_calls:
                         st.caption("Tool calls")
-                        st.json(tool_calls)
+                        render_tool_calls(tool_calls)
                     st.session_state.messages.append({"role": "assistant", "content": assistant_text})
                     st.session_state.tool_logs.append(
                         {
@@ -337,7 +496,7 @@ with tab_chat:
     left, right = st.columns(2)
     with left:
         st.subheader("Last Tool Calls")
-        st.json(st.session_state.tool_logs[-1]["tool_calls"] if st.session_state.tool_logs else [])
+        render_tool_calls(st.session_state.tool_logs[-1]["tool_calls"] if st.session_state.tool_logs else [])
     with right:
         st.subheader("Last Tool Results")
-        st.json(st.session_state.tool_logs[-1]["tool_results"] if st.session_state.tool_logs else [])
+        render_tool_results(st.session_state.tool_logs[-1]["tool_results"] if st.session_state.tool_logs else [])
